@@ -3127,3 +3127,13 @@ Price = 0
 FieldUse = Direct
 Flags = KeyItem
 Description = A hi-tech battle recording device. Use it to manage and replay past battles.
+#-------------------------------
+[BATTLEREPORT2]
+Name = Battle Report+
+NamePlural = Battle Reports+
+Pocket = 1
+Price = 0
+FieldUse = Direct
+Consumable = true
+Flags = KeyItem
+Description = A thorough report on how to improve as a trainer. If you decide to read it, your level cap will be raised by 10.

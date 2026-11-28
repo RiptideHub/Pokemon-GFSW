@@ -1,0 +1,4 @@
+Name      = Level Cap 100
+Version   = 1.1.1
+Requires  = Chasm Other
+Credits   = Beta
