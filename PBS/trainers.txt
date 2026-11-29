@@ -38,7 +38,8 @@ Pokemon = HOPPIP,4
     AbilityIndex = 1 # Seed Sowing
 #-------------------------------
 [YOUNGSTER,Jerry]
-Pokemon = SENTRET,6
+Pokemon = SENTRET,3
+    Moves = POUND,GROWL
     AbilityIndex = 0 # Empathfinder
 #-------------------------------
 [GUITARIST3,Sherry]
@@ -46,6 +47,10 @@ Pokemon = EKANS,6
     AbilityIndex = 0 # Intimidate
 Pokemon = PINECO,6
     AbilityIndex = 0 # Natural Cure
+#-------------------------------
+[PRESCHOOLER_F,Kerry]
+Pokemon = RATTATA,4
+    AbilityIndex = 0 # Break Through
 #-------------------------------
 [UNKNOWN_1,???]
 Pokemon = CORSOLA,8
