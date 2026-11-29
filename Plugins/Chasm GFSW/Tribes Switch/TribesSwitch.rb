@@ -104,8 +104,16 @@ module TribesSwitch
         def drawPageInfo
             super
             return if TribesSwitch.enabled?
-            TribesSwitch.hide_tribe_box(@sprites["overlay"].bitmap, @sprites["background"],
-                                        DEX_ICON, DEX_TEXT, DEX_PROBE)
+            # The info page background without the tribe box, if it's there
+            path = "Graphics/Pictures/Pokedex/bg_info_notribes"
+            path += "_dark" if darkMode?
+            if pbResolveBitmap(path)
+                @sprites["background"].setBitmap(path)
+                @sprites["overlay"].bitmap.fill_rect(*DEX_TEXT, CLEAR)
+            else
+                TribesSwitch.hide_tribe_box(@sprites["overlay"].bitmap, @sprites["background"],
+                                            DEX_ICON, DEX_TEXT, DEX_PROBE)
+            end
         end
     end
 

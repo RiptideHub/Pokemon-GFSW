@@ -2,8 +2,8 @@
 # Pause Menu - settings
 #
 # The pause menu from the design lead's video: a blue banner with the player's
-# name and money, the player's art on the left, and five buttons on the right
-# (Party, Bag, Documents, Info, Options, Save). Documents opens a list with
+# name and money, the player's art on the left, and six buttons in two
+# staggered columns on the right (Party, Bag, Documents, Info, Options, Save). Documents opens a list with
 # MasterDex, MoveDex, Battle Guide, Tribes and DexNav. Info opens a list with
 # the trainer card, level cap, What Next?, quest log and, in debug mode, Debug.
 #
@@ -62,10 +62,15 @@ module PauseMenu
     #---------------------------------------------------------------------------
     # Buttons
     #---------------------------------------------------------------------------
-    BUTTON_X         = 345
-    BUTTON_WIDTH     = 143
+    BUTTON_WIDTH     = 134
     BUTTON_HEIGHT    = 50
-    BUTTON_TOPS      = [42, 98, 154, 210, 266, 322]   # Party, Bag, Documents, Info, Options, Save
+    # Top-left corner of each button, in order: Party, Bag, Documents, Info,
+    # Options, Save. Two staggered columns: the left one sits higher.
+    # Up/Down moves within a column, Left/Right jumps to the other column.
+    BUTTON_POSITIONS = [
+        [228, 60], [228, 146], [228, 232],      # Left column
+        [370, 103], [370, 189], [370, 275],     # Right column, lower
+    ]
     BUTTON_BORDER    = 7
     BUTTON_TEXT_X    = 14                       # Text indent inside a button
     BUTTON_TEXT_Y    = 8                        # Moves button text down (the game draws this font high in its box)
