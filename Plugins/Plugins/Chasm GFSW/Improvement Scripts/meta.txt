@@ -1,0 +1,8 @@
+Name         = Improvement Scripts
+Version      = 1.0.1
+Requires     = Chasm Graphics and UI
+Requires     = Chasm Battle
+Requires     = Chasm Other
+Requires     = Chasm MasterDex
+Scripts      = Settings.rb,Hooks.rb,GoldText.rb,Exp.rb,MasterDex.rb,StarterPortrait.rb,DarkMode.rb
+Credits      = Beta

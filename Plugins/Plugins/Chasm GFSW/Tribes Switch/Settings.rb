@@ -10,7 +10,8 @@
 #   Screens: tribes are removed from
 #     - the pause menu (Info list, and Chasm's original menu if it's used)
 #     - the in-battle Documents menu
-#     - the Summary (page 3) and the MasterDex info page (text and icon)
+#     - the Summary (page 3; text and icon) and the MasterDex info page (the
+#       whole box, using Graphics/Pictures/Pokedex/bg_info_notribes(_dark).png)
 #     - the storage "Search how?" list and the MasterDex search screen
 #     - the party showcase bottom bar and the battle info panel
 #     - the Battle Guide topic list

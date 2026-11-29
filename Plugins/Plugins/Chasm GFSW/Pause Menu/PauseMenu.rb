@@ -36,6 +36,39 @@ module PauseMenu
         return TribesSwitch.enabled?
     end
 
+    # Left edge and top of the whole group of buttons
+    def buttons_left
+        return PauseMenu::BUTTON_POSITIONS.map { |pos| pos[0] }.min
+    end
+
+    def buttons_top
+        return PauseMenu::BUTTON_POSITIONS.map { |pos| pos[1] }.min
+    end
+
+    # Buttons grouped into columns (same x), each column top to bottom
+    def button_columns
+        indexes = (0...PauseMenu::BUTTON_POSITIONS.length).to_a
+        columns = indexes.group_by { |i| PauseMenu::BUTTON_POSITIONS[i][0] }
+        return columns.keys.sort.map { |x| columns[x].sort_by { |i| PauseMenu::BUTTON_POSITIONS[i][1] } }
+    end
+
+    # The button reached from index by pressing a direction. Up/Down wrap
+    # within the column; Left/Right go to the same row in the other column
+    # (Party - Info, Bag - Options, Documents - Save).
+    def next_button(index, direction)
+        columns = button_columns
+        col = columns.index { |c| c.include?(index) }
+        column = columns[col]
+        row = column.index(index)
+        case direction
+        when :up   then return column[(row - 1) % column.length]
+        when :down then return column[(row + 1) % column.length]
+        end
+        return index if columns.length < 2
+        other = columns[(col + (direction == :left ? -1 : 1)) % columns.length]
+        return other[[row, other.length - 1].min]
+    end
+
     def banner_bottom(x)
         sx0, sy0 = BANNER_STEP_TOP
         sx1, sy1 = BANNER_STEP_BOTTOM
@@ -181,8 +214,7 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         bitmap.font.name = PauseMenu.font_name
         bitmap.font.size = PauseMenu::BUTTON_FONT_SIZE
         BUTTON_IDS.each_with_index do |id, index|
-            x = PauseMenu::BUTTON_X
-            y = PauseMenu::BUTTON_TOPS[index]
+            x, y = PauseMenu::BUTTON_POSITIONS[index]
             w = PauseMenu::BUTTON_WIDTH
             h = PauseMenu::BUTTON_HEIGHT
             active = buttonActive?(id)
@@ -253,7 +285,7 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         out = 1 - progress[:banner]
         @sprites["banner"].y = (-PauseMenu.banner_height * out).round
         out = 1 - progress[:buttons]
-        @sprites["buttons"].x = ((Graphics.width - PauseMenu::BUTTON_X) * out).round
+        @sprites["buttons"].x = ((Graphics.width - PauseMenu.buttons_left) * out).round
         art = @sprites["art"]
         if art
             out = 1 - progress[:art]
@@ -287,9 +319,13 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
                     return
                 end
             elsif Input.repeat?(Input::UP)
-                @buttonSelectionIndex = (@buttonSelectionIndex - 1) % count
+                @buttonSelectionIndex = PauseMenu.next_button(@buttonSelectionIndex, :up)
             elsif Input.repeat?(Input::DOWN)
-                @buttonSelectionIndex = (@buttonSelectionIndex + 1) % count
+                @buttonSelectionIndex = PauseMenu.next_button(@buttonSelectionIndex, :down)
+            elsif Input.repeat?(Input::LEFT)
+                @buttonSelectionIndex = PauseMenu.next_button(@buttonSelectionIndex, :left)
+            elsif Input.repeat?(Input::RIGHT)
+                @buttonSelectionIndex = PauseMenu.next_button(@buttonSelectionIndex, :right)
             end
             if @buttonSelectionIndex != previous
                 pbPlayCursorSE
@@ -324,8 +360,8 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         window.viewport = @viewport
         window.z = 10
         window.index = (@infoIndex || 0).clamp(0, entries.length - 1)
-        window.x = [PauseMenu::BUTTON_X - window.width - 4, 0].max
-        window.y = PauseMenu::BUTTON_TOPS[0]
+        window.x = [PauseMenu.buttons_left - window.width - 4, 0].max
+        window.y = PauseMenu.buttons_top
         closeMenu = false
         loop do
             window.update
@@ -388,8 +424,8 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         window.viewport = @viewport
         window.z = 10
         window.index = (@infoIndex || 0).clamp(0, entries.length - 1)
-        window.x = [PauseMenu::BUTTON_X - window.width - 4, 0].max
-        window.y = PauseMenu::BUTTON_TOPS[0]
+        window.x = [PauseMenu.buttons_left - window.width - 4, 0].max
+        window.y = PauseMenu.buttons_top
         closeMenu = false
         loop do
             window.update
