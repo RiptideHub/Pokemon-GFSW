@@ -43,6 +43,8 @@ MapPosition = 0,22,14
 Outdoor = true
 ShowArea = true
 Bicycle = true
+Weather = GreenLeaves,100
+MapPosition = 0,21,14
 #-------------------------------
 [006]
 # ElmLab
@@ -55,6 +57,7 @@ Bicycle = false
 Outdoor = true
 ShowArea = true
 Bicycle = true
+MapPosition = 0,18,14
 #-------------------------------
 [008]
 # PokemonCenter

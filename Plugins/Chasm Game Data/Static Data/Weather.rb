@@ -347,3 +347,16 @@ GameData::Weather.register({
 		next strength * -4
 	},
 })
+
+GameData::Weather.register({
+	:id               => :GreenLeaves,
+	:id_number        => 18,
+	:particle_names   => %w[leaves_green leaves_green_2 leaves_green_3 leaves_green_4],
+	:particle_delta_x => proc do
+		-5 * (pinningWindStrength - 50)
+	end,
+	:particle_delta_y => 240,
+	:clouds_proc => proc { |strength|
+		next strength * -4
+	},
+})
