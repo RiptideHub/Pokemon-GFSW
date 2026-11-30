@@ -3,4 +3,17 @@
 [0]
 Name = Johto
 Filename = Map_Makya.png
-Point = 22,14,New Bark Town,,4,1,1,
+Point = 22,14,New Bark Town,Elm Lab,4,1,1,
+Point = 21,14,Route 29,,,,,
+Point = 20,14,Route 29,,,,,
+Point = 20,13,Route 29,,,,,
+Point = 19,14,Route 29,,,,,
+Point = 18,14,Cherrygrove City,,,,,
+Point = 17,14,Cherrygrove City,,,,,
+Point = 18,13,Route 30,,,,,
+Point = 18,12,Route 30,,,,,
+Point = 18,11,Route 30,,,,,
+Point = 18,10,Route 31,Dark Cave,,,,
+Point = 17,10,Route 31,,,,,
+Point = 16,10,Violet Town,Violet Gym,,,,
+Point = 16,9,Violet Town,Violet Gym,,,,
