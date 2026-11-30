@@ -69,6 +69,7 @@ Bicycle = false
 # Route 30
 Outdoor = true
 ShowArea = true
+Weather = GreenLeaves,100
 Bicycle = true
 #-------------------------------
 [010]
@@ -87,12 +88,14 @@ Bicycle = false
 # Route 30
 Outdoor = true
 ShowArea = true
+Weather = GreenLeaves,100
 Bicycle = true
 #-------------------------------
 [013]
 # Route 31
 Outdoor = true
 ShowArea = true
+Weather = GreenLeaves,100
 Bicycle = true
 #-------------------------------
 [014]
@@ -111,6 +114,7 @@ Bicycle = false
 # Route 31
 Outdoor = true
 ShowArea = true
+Weather = GreenLeaves,100
 Bicycle = true
 #-------------------------------
 [017]
