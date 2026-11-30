@@ -1,0 +1,3 @@
+﻿Name      = Mom Healing
+Requires  = Chasm Modding Base
+Credits   = Yeah
