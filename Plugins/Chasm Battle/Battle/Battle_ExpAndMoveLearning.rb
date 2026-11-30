@@ -112,7 +112,7 @@ class PokeBattle_Battle
         return if exp <= 0
         # Pokémon gain more Exp from trainer battles
         if trainerBattle? || (defeatedBattler.boss? && defeatedBattler.species_data.isLegendary?)
-            exp *= 1.5
+            exp *= 2
         end
         exp *= 1.1 if $PokemonBag.pbHasItem?(:PERFORMANCEANALYZER2)
         exp = (exp/5.0).floor
