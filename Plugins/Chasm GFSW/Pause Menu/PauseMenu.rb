@@ -36,7 +36,6 @@ module PauseMenu
         return TribesSwitch.enabled?
     end
 
-    # Left edge and top of the whole group of buttons
     def buttons_left
         return PauseMenu::BUTTON_POSITIONS.map { |pos| pos[0] }.min
     end
@@ -45,16 +44,12 @@ module PauseMenu
         return PauseMenu::BUTTON_POSITIONS.map { |pos| pos[1] }.min
     end
 
-    # Buttons grouped into columns (same x), each column top to bottom
     def button_columns
         indexes = (0...PauseMenu::BUTTON_POSITIONS.length).to_a
         columns = indexes.group_by { |i| PauseMenu::BUTTON_POSITIONS[i][0] }
         return columns.keys.sort.map { |x| columns[x].sort_by { |i| PauseMenu::BUTTON_POSITIONS[i][1] } }
     end
 
-    # The button reached from index by pressing a direction. Up/Down wrap
-    # within the column; Left/Right go to the same row in the other column
-    # (Party - Info, Bag - Options, Documents - Save).
     def next_button(index, direction)
         columns = button_columns
         col = columns.index { |c| c.include?(index) }
@@ -69,29 +64,12 @@ module PauseMenu
         return other[[row, other.length - 1].min]
     end
 
-    def banner_bottom(x)
-        sx0, sy0 = BANNER_STEP_TOP
-        sx1, sy1 = BANNER_STEP_BOTTOM
-        if x <= sx0
-            return BANNER_LEFT_BOTTOM + (sy0 - BANNER_LEFT_BOTTOM) * x.to_f / sx0
-        elsif x <= sx1
-            return sy0 + (sy1 - sy0) * (x - sx0).to_f / (sx1 - sx0)
-        end
-        return BANNER_RIGHT_BOTTOM.to_f
-    end
-
-    def outline_bottom(x)
-        r = BANNER_OUTLINE
-        best = 0.0
-        (-r..r).each do |d|
-            reach = banner_bottom((x + d).clamp(0, Graphics.width - 1)) + Math.sqrt(r * r - d * d)
-            best = reach if reach > best
-        end
-        return best
-    end
-
     def banner_height
-        return BANNER_LEFT_BOTTOM + BANNER_OUTLINE + 4
+        return BANNER_HEIGHT + BANNER_STRIPE + 3
+    end
+
+    def panel_left
+        return PANEL[0]
     end
 end
 
@@ -139,11 +117,14 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         @sprites = {}
         createBlur
         createArt
+        @sprites["panel"] = Sprite.new(@viewport)
+        @sprites["panel"].z = 2
+        drawPanel
         @sprites["buttons"] = Sprite.new(@viewport)
         @sprites["buttons"].bitmap = keep(Bitmap.new(Graphics.width, Graphics.height))
-        @sprites["buttons"].z = 2
+        @sprites["buttons"].z = 3
         @sprites["banner"] = Sprite.new(@viewport)
-        @sprites["banner"].z = 3
+        @sprites["banner"].z = 4
         loadButtonImages
         @buttonSelectionIndex = defaultCursorPosition.to_i.clamp(0, BUTTON_IDS.length - 1)
         drawButtons
@@ -197,41 +178,99 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
 
     def loadButtonImages
         @buttonImages = {}
-        ["button", "button_selected", "button_disabled"].each do |name|
+        ["tile", "tile_selected", "tile_disabled"].each do |name|
             file = PauseMenu.custom_image(name)
             @buttonImages[name] = keep(Bitmap.new(file)) if file
+        end
+        @icons = {}
+        PauseMenu::ICONS.each do |id, name|
+            file = PauseMenu.custom_image(name)
+            @icons[id] = keep(Bitmap.new(file)) if file
         end
     end
 
     #---------------------------------------------------------------------------
     # Drawing
     #---------------------------------------------------------------------------
+    def shadowText(bitmap, x, y, w, h, text, align, color)
+        bitmap.font.color = PauseMenu::TEXT_SHADOW
+        bitmap.draw_text(x + 2, y + 2, w, h, text, align)
+        bitmap.font.color = color
+        bitmap.draw_text(x, y, w, h, text, align)
+    end
+
+    def drawPanel
+        px, py, pw, ph = PauseMenu::PANEL
+        custom = PauseMenu.custom_image("panel")
+        if custom
+            bitmap = keep(Bitmap.new(custom))
+        else
+            bitmap = keep(Bitmap.new(pw, ph))
+            b = PauseMenu::PANEL_BORDER
+            t = PauseMenu::TITLE_HEIGHT
+            bitmap.fill_rect(2, 0, pw - 4, ph, PauseMenu::OUTLINE)
+            bitmap.fill_rect(0, 2, pw, ph - 4, PauseMenu::OUTLINE)
+            bitmap.fill_rect(b, b, pw - b * 2, t, PauseMenu::DARK_GREEN)
+            bitmap.fill_rect(b, b + t, pw - b * 2, ph - b * 2 - t, PauseMenu::DARK_GREEN)
+            bitmap.fill_rect(b + 4, b + t, pw - b * 2 - 8, ph - b * 2 - t - 4, PauseMenu::GREEN_EDGE)
+            bitmap.fill_rect(b + 6, b + t + 2, pw - b * 2 - 12, ph - b * 2 - t - 8, PauseMenu::GREEN)
+            bitmap.font.name = PauseMenu.font_name
+            bitmap.font.size = PauseMenu::TITLE_FONT_SIZE
+            shadowText(bitmap, 0, b + PauseMenu::TITLE_TEXT_Y, pw, t, _INTL(PauseMenu::TITLE_TEXT), 1, PauseMenu::TEXT)
+        end
+        @sprites["panel"].bitmap = bitmap
+        @sprites["panel"].x = px
+        @sprites["panel"].y = py
+    end
+
+    def drawTile(bitmap, x, y, state)
+        image = @buttonImages[state]
+        return bitmap.blt(x, y, image, image.rect) if image
+        w = PauseMenu::BUTTON_WIDTH
+        h = PauseMenu::BUTTON_HEIGHT
+        r = PauseMenu::TILE_RIM_WIDTH
+        selected = state == "tile_selected"
+        if selected
+            bitmap.fill_rect(x - 3, y - 1, w + 6, h + 2, PauseMenu::SELECTED_EDGE)
+            bitmap.fill_rect(x - 1, y - 3, w + 2, h + 6, PauseMenu::SELECTED_EDGE)
+            bitmap.fill_rect(x - 2, y - 2, w + 4, h + 4, PauseMenu::SELECTED)
+        end
+        rim = PauseMenu::TILE_RIM
+        bitmap.fill_rect(x + 2, y, w - 4, h, rim)
+        bitmap.fill_rect(x, y + 2, w, h - 4, rim)
+        top    = state == "tile_disabled" ? PauseMenu::DISABLED_TOP : PauseMenu::TILE_TOP
+        bottom = state == "tile_disabled" ? PauseMenu::DISABLED_BOTTOM : PauseMenu::TILE_BOTTOM
+        inner = h - r * 2
+        bitmap.fill_rect(x + r, y + r, w - r * 2, inner, bottom)
+        bitmap.fill_rect(x + r, y + r, w - r * 2, inner * 11 / 20, top)
+        bitmap.fill_rect(x + r, y + r + inner * 11 / 20 + 3, w - r * 2, 3, top)
+    end
+
     def drawButtons
         return if @ended
         drawBanner
         bitmap = @sprites["buttons"].bitmap
         bitmap.clear
         bitmap.font.name = PauseMenu.font_name
-        bitmap.font.size = PauseMenu::BUTTON_FONT_SIZE
+        bitmap.font.size = PauseMenu::LABEL_FONT_SIZE
         BUTTON_IDS.each_with_index do |id, index|
             x, y = PauseMenu::BUTTON_POSITIONS[index]
             w = PauseMenu::BUTTON_WIDTH
             h = PauseMenu::BUTTON_HEIGHT
             active = buttonActive?(id)
-            state = !active ? "button_disabled" : (index == @buttonSelectionIndex ? "button_selected" : "button")
-            image = @buttonImages[state]
-            if image
-                bitmap.blt(x, y, image, image.rect)
-            else
-                fill = { "button" => PauseMenu::BUTTON_BLUE, "button_selected" => PauseMenu::SELECTED_YELLOW,
-                         "button_disabled" => PauseMenu::DISABLED_GREY }[state]
-                border = PauseMenu::BUTTON_BORDER
-                bitmap.fill_rect(x, y, w, h, PauseMenu::OUTLINE)
-                bitmap.fill_rect(x + border, y + border, w - border * 2, h - border * 2, fill)
+            selected = index == @buttonSelectionIndex
+            state = !active ? "tile_disabled" : (selected ? "tile_selected" : "tile")
+            drawTile(bitmap, x, y, state)
+            icon = @icons[id]
+            if icon
+                if active
+                    bitmap.blt(x + (w - icon.width) / 2, y + (h - icon.height) / 2, icon, icon.rect)
+                else
+                    bitmap.blt(x + (w - icon.width) / 2, y + (h - icon.height) / 2, icon, icon.rect, 110)
+                end
             end
-            bitmap.font.color = active ? PauseMenu::TEXT : PauseMenu::DISABLED_TEXT
-            textX = PauseMenu::BUTTON_TEXT_X
-            bitmap.draw_text(x + textX, y + PauseMenu::BUTTON_TEXT_Y, w - textX * 2, h, @cardButtons[id][:label], 0)
+            color = !active ? PauseMenu::DISABLED_TEXT : (selected ? PauseMenu::SELECTED_TEXT : PauseMenu::TEXT)
+            shadowText(bitmap, x - 12, y + h + 4, w + 24, PauseMenu::LABEL_HEIGHT, @cardButtons[id][:label], 1, color)
         end
     end
 
@@ -242,22 +281,21 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         if custom
             bitmap = Bitmap.new(custom)
         else
-            bitmap = Bitmap.new(Graphics.width, PauseMenu.banner_height)
-            Graphics.width.times do |x|
-                blue = PauseMenu.banner_bottom(x).round
-                black = PauseMenu.outline_bottom(x).round
-                bitmap.fill_rect(x, 0, 1, black, PauseMenu::OUTLINE)
-                bitmap.fill_rect(x, 0, 1, blue, PauseMenu::BLUE)
-            end
+            w = Graphics.width
+            h = PauseMenu::BANNER_HEIGHT
+            s = PauseMenu::BANNER_STRIPE
+            bitmap = Bitmap.new(w, PauseMenu.banner_height)
+            bitmap.fill_rect(0, 0, w, h + s + 3, PauseMenu::OUTLINE)
+            bitmap.fill_rect(0, 0, w, h, PauseMenu::DARK_GREEN)
+            bitmap.fill_rect(0, h, w, s, PauseMenu::GREEN)
         end
         bitmap.font.name = PauseMenu.font_name
-        bitmap.font.color = PauseMenu::TEXT
         bitmap.font.size = PauseMenu::NAME_FONT_SIZE
         nx, ny, nw, nh = PauseMenu::NAME_POSITION
-        bitmap.draw_text(nx, ny, nw, nh, $Trainer.name, 0)
+        shadowText(bitmap, nx, ny, nw, nh, $Trainer.name, 0, PauseMenu::TEXT)
         bitmap.font.size = PauseMenu::MONEY_FONT_SIZE
         mx, my, mw, mh = PauseMenu::MONEY_POSITION
-        bitmap.draw_text(mx, my, mw, mh, _INTL("${1}", $Trainer.money.to_s_formatted), 2)
+        shadowText(bitmap, mx, my, mw, mh, _INTL("${1}", $Trainer.money.to_s_formatted), 2, PauseMenu::TEXT)
         sprite.bitmap = bitmap
     end
 
@@ -285,7 +323,9 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         out = 1 - progress[:banner]
         @sprites["banner"].y = (-PauseMenu.banner_height * out).round
         out = 1 - progress[:buttons]
-        @sprites["buttons"].x = ((Graphics.width - PauseMenu.buttons_left) * out).round
+        shift = ((Graphics.width - PauseMenu.panel_left) * out).round
+        @sprites["buttons"].x = shift
+        @sprites["panel"].x = PauseMenu::PANEL[0] + shift
         art = @sprites["art"]
         if art
             out = 1 - progress[:art]
@@ -360,8 +400,8 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         window.viewport = @viewport
         window.z = 10
         window.index = (@infoIndex || 0).clamp(0, entries.length - 1)
-        window.x = [PauseMenu.buttons_left - window.width - 4, 0].max
-        window.y = PauseMenu.buttons_top
+        window.x = [PauseMenu.panel_left - window.width - 4, 0].max
+        window.y = PauseMenu::PANEL[1]
         closeMenu = false
         loop do
             window.update
@@ -373,7 +413,7 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
             elsif Input.trigger?(Input::USE)
                 @infoIndex = window.index
                 action = entries[window.index][1]
-                if action.nil? # Cancel
+                if action.nil?
                     pbPlayCloseMenuSE
                     break
                 end
@@ -424,8 +464,8 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         window.viewport = @viewport
         window.z = 10
         window.index = (@infoIndex || 0).clamp(0, entries.length - 1)
-        window.x = [PauseMenu.buttons_left - window.width - 4, 0].max
-        window.y = PauseMenu.buttons_top
+        window.x = [PauseMenu.panel_left - window.width - 4, 0].max
+        window.y = PauseMenu::PANEL[1]
         closeMenu = false
         loop do
             window.update
@@ -437,7 +477,7 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
             elsif Input.trigger?(Input::USE)
                 @infoIndex = window.index
                 action = entries[window.index][1]
-                if action.nil? # Cancel
+                if action.nil?
                     pbPlayCloseMenuSE
                     break
                 end

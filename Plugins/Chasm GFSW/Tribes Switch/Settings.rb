@@ -12,6 +12,8 @@
 #     - the in-battle Documents menu
 #     - the Summary (page 3; text and icon) and the MasterDex info page (the
 #       whole box, using Graphics/Pictures/Pokedex/bg_info_notribes(_dark).png)
+#     - the MasterDex search screen's Tribe button (picture and cursor spot,
+#       using Graphics/Pictures/Pokedex/bg_search_notribes(_dark).png)
 #     - the storage "Search how?" list and the MasterDex search screen
 #     - the party showcase bottom bar and the battle info panel
 #     - the Battle Guide topic list

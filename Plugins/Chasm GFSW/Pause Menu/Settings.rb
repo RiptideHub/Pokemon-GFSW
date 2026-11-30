@@ -1,92 +1,107 @@
 #===============================================================================
 # Pause Menu - settings
 #
-# The pause menu from the design lead's video: a blue banner with the player's
-# name and money, the player's art on the left, and six buttons in two
-# staggered columns on the right (Party, Bag, Documents, Info, Options, Save). Documents opens a list with
-# MasterDex, MoveDex, Battle Guide, Tribes and DexNav. Info opens a list with
-# the trainer card, level cap, What Next?, quest log and, in debug mode, Debug.
+# A green menu panel on the right in the spirit of the DS games: a title bar,
+# then six tiles in two columns (Party, Bag, Documents, Info, Options, Save),
+# each a two-tone box with an icon and its label under it. The player's art
+# slides in on the left over the blurred map, and a green banner at the top
+# shows the player's name and money. Documents opens a list with MasterDex,
+# MoveDex, Battle Guide, Tribes and DexNav. Info opens a list with the trainer
+# card, level cap, What Next?, quest log and, in debug mode, Debug.
 #
 # All positions are in game pixels (the screen is 512 x 384).
 #
-# Using your own art instead of the drawn shapes:
-#   Put any of these files in Graphics/Pictures/PauseMenu/ and they're used
-#   automatically instead of the shapes drawn in code:
-#     banner.png            The whole top banner, drawn at 0,0
-#     button.png            One button (any size; text is drawn on top)
-#     button_selected.png   The selected button
-#     button_disabled.png   A button that can't be used right now
+# Art: put any of these files in Graphics/Pictures/PauseMenu/ and they're used
+# instead of the shapes drawn in code:
+#   icon_party.png, icon_bag.png, icon_documents.png, icon_info.png,
+#   icon_options.png, icon_save.png   The tile icons (centred in the box)
+#   tile.png, tile_selected.png,
+#   tile_disabled.png                 One tile box (labels are drawn under it)
+#   panel.png                         The whole panel, drawn at PANEL's x, y
+#   banner.png                        The whole banner, drawn at 0, 0
 #===============================================================================
 module PauseMenu
-    # Set to false to use Chasm's original tile menu again.
     ENABLED = true
 
     #---------------------------------------------------------------------------
     # Player art
     #---------------------------------------------------------------------------
-    # Which picture each player trainer type shows, from Graphics/Pictures/PauseMenu/,
-    # and where its top-left corner goes.
     ART = {
-        :POKEMONTRAINER_Masculine   => ["Player_Masculine", 20, 63],
-        :POKEMONTRAINER_Feminine    => ["Player_Feminine",  20, 79],
-        :POKEMONTRAINER_Androgynous => ["Player_Feminine",  20, 79],
+        :POKEMONTRAINER_Masculine   => ["Player_Masculine", 12, 63],
+        :POKEMONTRAINER_Feminine    => ["Player_Feminine",  8, 79],
+        :POKEMONTRAINER_Androgynous => ["Player_Feminine",  8, 79],
     }
 
     #---------------------------------------------------------------------------
     # Colours
     #---------------------------------------------------------------------------
-    BLUE            = Color.new(0, 159, 253)    # Banner
-    BUTTON_BLUE     = Color.new(7, 162, 255)    # Buttons
-    SELECTED_YELLOW = Color.new(255, 214, 40)   # Selected button
-    DISABLED_GREY   = Color.new(130, 150, 170)  # Button that can't be used right now
-    OUTLINE         = Color.new(0, 0, 0)
-    TEXT            = Color.new(16, 16, 16)
-    DISABLED_TEXT   = Color.new(70, 80, 90)
+    OUTLINE         = Color.new(44, 88, 64)
+    DARK_GREEN      = Color.new(34, 134, 80)
+    GREEN           = Color.new(28, 206, 128)
+    GREEN_EDGE      = Color.new(22, 172, 106)
+    TILE_TOP        = Color.new(248, 252, 250)
+    TILE_BOTTOM     = Color.new(158, 220, 196)
+    TILE_RIM        = Color.new(40, 112, 74)
+    SELECTED        = Color.new(255, 206, 40)
+    SELECTED_EDGE   = Color.new(196, 120, 0)
+    DISABLED_TOP    = Color.new(206, 214, 210)
+    DISABLED_BOTTOM = Color.new(156, 170, 164)
+    TEXT            = Color.new(255, 255, 255)
+    TEXT_SHADOW     = Color.new(44, 88, 64)
+    SELECTED_TEXT   = Color.new(255, 230, 120)
+    DISABLED_TEXT   = Color.new(196, 210, 204)
 
     #---------------------------------------------------------------------------
     # Banner
     #---------------------------------------------------------------------------
-    # The blue area's bottom edge: from the left edge, along a slight slope to
-    # the start of the diagonal, up the diagonal, then flat to the right edge.
-    BANNER_LEFT_BOTTOM      = 64    # Bottom of the blue at x = 0
-    BANNER_STEP_TOP         = [134, 59]  # Where the diagonal starts (x, y)
-    BANNER_STEP_BOTTOM      = [171, 25]  # Where the diagonal ends (x, y)
-    BANNER_RIGHT_BOTTOM     = 25    # Bottom of the blue on the right side
-    BANNER_OUTLINE          = 9     # Black outline thickness under the blue
-
-    NAME_POSITION    = [18, 2, 200, 44]     # Player name box: x, y, width, height
-    NAME_FONT_SIZE   = 58
-    MONEY_POSITION   = [266, -3, 200, 30]   # Money box (text is right-aligned)
+    BANNER_HEIGHT    = 40
+    BANNER_STRIPE    = 4
+    NAME_POSITION    = [14, 3, 260, 44]
+    NAME_FONT_SIZE   = 34
+    MONEY_POSITION   = [276, 3, 222, 44]
     MONEY_FONT_SIZE  = 34
 
     #---------------------------------------------------------------------------
-    # Buttons
+    # Panel and tiles
     #---------------------------------------------------------------------------
-    BUTTON_WIDTH     = 134
+    PANEL            = [240, 49, 266, 331]
+    PANEL_BORDER     = 4
+    TITLE_HEIGHT     = 32
+    TITLE_TEXT       = "MENU"
+    TITLE_FONT_SIZE  = 34
+    TITLE_TEXT_Y     = -1
+
+    BUTTON_WIDTH     = 80
     BUTTON_HEIGHT    = 50
-    # Top-left corner of each button, in order: Party, Bag, Documents, Info,
-    # Options, Save. Two staggered columns: the left one sits higher.
-    # Up/Down moves within a column, Left/Right jumps to the other column.
     BUTTON_POSITIONS = [
-        [228, 60], [228, 146], [228, 232],      # Left column
-        [370, 103], [370, 189], [370, 275],     # Right column, lower
+        [270, 97],  [396, 97],
+        [270, 191], [396, 191],
+        [270, 285], [396, 285],
     ]
-    BUTTON_BORDER    = 7
-    BUTTON_TEXT_X    = 14                       # Text indent inside a button
-    BUTTON_TEXT_Y    = 8                        # Moves button text down (the game draws this font high in its box)
-    BUTTON_FONT_SIZE = 34
+    TILE_RIM_WIDTH   = 3
+    LABEL_HEIGHT     = 32
+    LABEL_FONT_SIZE  = 26
+
+    ICONS = {
+        :POKEMON   => "icon_party",
+        :BAG       => "icon_bag",
+        :DOCUMENTS => "icon_documents",
+        :INFO      => "icon_info",
+        :OPTIONS   => "icon_options",
+        :SAVE      => "icon_save",
+    }
 
     #---------------------------------------------------------------------------
     # Background
     #---------------------------------------------------------------------------
     BLUR_BACKGROUND = true
-    BLUR_STRENGTH   = 2     # How many blur passes (more is blurrier)
+    BLUR_STRENGTH   = 2
 
     #---------------------------------------------------------------------------
-    # Animation, in seconds (timed from the video)
+    # Animation, in seconds
     #---------------------------------------------------------------------------
-    SLIDE_TIME  = 0.10   # How long each piece takes to slide in or out
-    STAGGER     = 0.033  # Delay between the banner, the buttons and the art
+    SLIDE_TIME  = 0.10
+    STAGGER     = 0.033
 
     #---------------------------------------------------------------------------
     # Font. nil uses the game's normal font (MessageConfig).

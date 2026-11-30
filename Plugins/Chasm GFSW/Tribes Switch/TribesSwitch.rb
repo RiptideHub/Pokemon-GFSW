@@ -131,6 +131,119 @@ module TribesSwitch
             pbPlayBuzzerSE
             return nil
         end
+
+        def pbDexSearch
+            return super if TribesSwitch.enabled?
+            path = "Graphics/Pictures/Pokedex/bg_search_notribes"
+            path += "_dark" if darkMode?
+            return super unless pbResolveBitmap(path)
+            @sprites["searchbg"].setBitmap(path)
+            oldsprites = pbFadeOutAndHide(@sprites)
+            @sprites["searchbg"].visible = true
+            @sprites["overlay"].visible = true
+            @sprites["search2cursor"].visible = true
+            overlay = @sprites["overlay"].bitmap
+            overlay.clear
+            index = 0
+            updateSearch2Cursor(index)
+            base   = MessageConfig.pbDefaultTextMainColor
+            shadow = MessageConfig.pbDefaultTextShadowColor
+            title_base   = MessageConfig::LIGHT_TEXT_MAIN_COLOR
+            title_shadow = MessageConfig::LIGHT_TEXT_SHADOW_COLOR
+            xLeft = 92
+            xLeft2 = 316
+            page1textpos = [
+                [_INTL("Choose a Search"), Graphics.width / 2, -2, 2, title_base, title_shadow],
+                [_INTL("Name"), xLeft, 68, 0, base, shadow],
+                [_INTL("Types"), xLeft2, 68, 0, base, shadow],
+                [_INTL("Abilities"), xLeft, 164, 0, base, shadow],
+                [_INTL("Moves"), xLeft2, 164, 0, base, shadow],
+                [_INTL("Evolution"), xLeft, 260, 0, base, shadow],
+            ]
+            page2textpos = [
+                [_INTL("Choose a Search"), Graphics.width / 2, -2, 2, title_base, title_shadow],
+                [_INTL("Available"), xLeft, 68, 0, base, shadow],
+                [_INTL("Matchups"), xLeft2, 68, 0, base, shadow],
+                [_INTL("Stats"), xLeft, 164, 0, base, shadow],
+                [_INTL("Stat Sort"), xLeft2, 164, 0, base, shadow],
+                [_INTL("Filters"), xLeft, 260, 0, base, shadow],
+                [_INTL("Sorts"), xLeft2, 260, 0, base, shadow],
+            ]
+            pbDrawTextPositions(overlay, page1textpos)
+            pbFadeInAndShow(@sprites)
+            oldIndex = 0
+            loop do
+                if index != oldIndex
+                    pbPlayCursorSE
+                    if oldIndex < 6 && index >= 6
+                        pbFadeOutAndHide(@sprites)
+                        overlay.clear
+                        pbDrawTextPositions(overlay, page2textpos)
+                        @sprites["searchbg2"].visible = true
+                        @sprites["overlay"].visible = true
+                        @sprites["search2cursor"].visible = true
+                    elsif oldIndex >= 6 && index < 6
+                        pbFadeOutAndHide(@sprites)
+                        overlay.clear
+                        pbDrawTextPositions(overlay, page1textpos)
+                        @sprites["searchbg"].visible = true
+                        @sprites["overlay"].visible = true
+                        @sprites["search2cursor"].visible = true
+                    end
+                    updateSearch2Cursor(index)
+                    oldIndex = index
+                end
+                Graphics.update
+                Input.update
+                pbUpdate
+                direction = [Input::UP, Input::DOWN, Input::LEFT, Input::RIGHT].find { |d| Input.trigger?(d) }
+                if direction
+                    index = TribesSwitch.search_move(index, direction)
+                elsif Input.trigger?(Input::BACK)
+                    pbPlayCloseMenuSE
+                    break
+                elsif Input.trigger?(Input::USE)
+                    searchChanged = acceptSearchResults2 do
+                        send PokemonPokedex_Scene::SEARCH_METHODS_INDEX[index]
+                    end
+                    if searchChanged
+                        break
+                    else
+                        pbPlayCloseMenuSE
+                    end
+                end
+            end
+            pbFadeOutAndHide(@sprites)
+            path = @searchResults ? "Graphics/Pictures/Pokedex/bg_listsearch" : "Graphics/Pictures/Pokedex/bg_list"
+            path += "_dark" if darkMode?
+            @sprites["background"].setBitmap(path)
+            pbRefresh
+            pbFadeInAndShow(@sprites, oldsprites)
+            Input.update
+        end
+    end
+
+    def self.search_move(index, direction)
+        case direction
+        when Input::UP
+            index -= 2 unless [0, 1, 6, 7].include?(index)
+        when Input::DOWN
+            index += 2 unless [3, 4, 5, 10, 11].include?(index)
+        when Input::LEFT
+            if index.odd?
+                index -= 1
+            elsif [6, 8, 10].include?(index)
+                index -= 5
+            end
+        when Input::RIGHT
+            if index.even?
+                index += 1
+            elsif [1, 3, 5].include?(index)
+                index += 5
+            end
+        end
+        index = (direction == Input::RIGHT ? 10 : 4) if index == 5
+        return index
     end
 
     module StorageHook

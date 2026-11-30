@@ -2,7 +2,6 @@
 # Gold text: colour 1 (\c[1], "blue") and speaker names
 #===============================================================================
 module ImprovementScripts
-    # [text, shadow] for gold, swapped on dark text boxes
     def self.gold_pair(dark)
         return dark ? [GOLD_SHADOW, GOLD_TEXT] : [GOLD_TEXT, GOLD_SHADOW]
     end

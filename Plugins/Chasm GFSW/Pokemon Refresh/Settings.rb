@@ -62,6 +62,48 @@ module PokemonRefresh
             ],
             :elsewhere => :hated
         },
+        :PALCIUS => {
+            :name                => "Palcius",
+            :graphic             => "Palcy",
+            :friendship_variable => 97,
+            :can_get_dirty       => true,
+            :mouth               => [240, 130, 32, 18],
+            :spots => [
+                [:soft,  [220, 112, 24, 26]],
+                [:soft,  [266, 112, 24, 26]],
+                [:hated, [236, 342, 38, 28]],
+            ],
+            :elsewhere => :neutral
+        },
+        :LILLY => {
+            :name                => "Lilly",
+            :graphic             => "Lilly",
+            :friendship_variable => 98,
+            :can_get_dirty       => true,
+            :mouth               => [244, 164, 28, 18],
+            :spots => [
+                [:hated, [198, 4, 162, 80]],
+                [:hated, [250, 84, 48, 8]],
+                [:hated, [296, 84, 64, 24]],
+            ],
+            :elsewhere => :soft
+        },
+        :ELARIM => {
+            :name                => "Elarim",
+            :graphic             => "Elarim",
+            :friendship_variable => 99,
+            :can_get_dirty       => true,
+            :mouth               => [244, 114, 26, 20],
+            :spots => [
+                [:soft,  [226, 166, 62, 64]],
+                [:hated, [424, 26, 24, 56]],
+                [:hated, [418, 80, 22, 62]],
+                [:hated, [412, 140, 22, 64]],
+                [:hated, [404, 250, 20, 72]],
+                [:hated, [400, 320, 20, 64]],
+            ],
+            :elsewhere => :neutral
+        },
     }
 
     FACES = {
