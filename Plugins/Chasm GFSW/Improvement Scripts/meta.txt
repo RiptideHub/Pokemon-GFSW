@@ -1,7 +1,7 @@
 Name         = Improvement Scripts
-Version      = 1.0.4
+Version      = 1.3.4
 Requires     = Chasm Graphics and UI
 Requires     = Chasm Battle
 Requires     = Chasm Other
-Scripts      = Settings.rb,Hooks.rb,GoldText.rb,Exp.rb,StarterPortrait.rb,DarkMode.rb,AreaPage.rb
+Scripts      = Settings.rb,Hooks.rb,GoldText.rb,Exp.rb,StarterPortrait.rb,DarkMode.rb,AreaPage.rb,DayNight.rb,SunRays.rb
 Credits      = Beta

@@ -9,6 +9,12 @@
 #  * Dark Mode Off: the Options list's colours follow the window frame (some
 #    frames look the same in both modes).
 #  * MasterDex Area page: no hidden maps (Tectonic's visited switches unused).
+#  * Seamless day and night: the outdoor tint changes every frame, with an
+#    orange sunrise and sunset (HOURLY_TONES).
+#  * Sun rays: soft light beams on outdoor maps that follow the sun (from the
+#    top-left in the morning to the top-right at sunset), orange at dawn and
+#    dusk and gone at night. Options > Advanced Graphics Options > "Sun Rays".
+#    The beams are a picture: Graphics/Pictures/SunRays.png
 #  * Starter portrait: starterPortrait(:SPECIES) / hideStarterPortrait in an
 #    event's Script command shows a small box with the Pokémon's icon.
 # The gold bag pocket icons are pictures: Graphics/Pictures/Bag/icon_pocket*.png
@@ -20,6 +26,51 @@ module ImprovementScripts
     GOLD_SPEAKER_NAMES = true
 
     WILD_EXP = true
+
+    SEAMLESS_DAY_NIGHT = true
+
+    #---------------------------------------------------------------------------
+    # Day and night colours: hour => [red, green, blue, grey]. These replace
+    # those hours in PBDayNight::HourlyTones (Chasm Other); other hours keep
+    # Chasm's colours. More red and less blue = more orange; grey washes the
+    # colours out. Remove a line to use Chasm's colour for that hour again.
+    #---------------------------------------------------------------------------
+    HOURLY_TONES = {
+        6  => [20, -15, -50, 10],
+        7  => [15,  -5, -35,  0],
+        8  => [ 5,   0, -15,  0],
+        17 => [ 5,  -5, -15,  0],
+        18 => [30, -15, -55,  0],
+        19 => [10, -40, -40, 10],
+    }
+
+    SUN_RAYS         = true
+    SUN_RAYS_DEFAULT = 0
+
+    #---------------------------------------------------------------------------
+    # Sun rays: hour => [red, green, blue, strength 0-100]. Hours between two
+    # lines blend smoothly; before the first and after the last there is none.
+    # SUN_RAYS_PATH: hour the sun starts on the left and hour it ends on the
+    # right. SUN_RAYS_NOON_GAP: hours before and after noon over which the rays
+    # fade out and back in while the sun switches sides. SUN_RAYS_WEATHER: how
+    # strong the rays are in each weather (any weather not listed hides them).
+    #---------------------------------------------------------------------------
+    SUN_RAYS_COLORS = {
+        5  => [255, 150,  90,  0],
+        6  => [255, 160,  80, 75],
+        7  => [255, 195, 120, 60],
+        8  => [255, 225, 160, 45],
+        10 => [255, 245, 215, 30],
+        15 => [255, 240, 200, 30],
+        16 => [255, 215, 150, 45],
+        17 => [255, 170,  90, 65],
+        18 => [255, 140,  70, 75],
+        19 => [240, 110,  90, 35],
+        20 => [200, 100, 120,  0],
+    }
+    SUN_RAYS_PATH    = [6, 19]
+    SUN_RAYS_NOON_GAP = 1.5
+    SUN_RAYS_WEATHER = { :None => 2.0, :Overcast => 2.0, :Sun => 2.4, :Windy => 1.5, :StrongWinds => 1.0, :Dusty => 0.8 , :GreenLeaves => 1.8, :Rain => 0.5}
 
     EXP_SHARE_OPTION  = true
     EXP_SHARE_DEFAULT = 1
