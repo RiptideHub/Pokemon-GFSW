@@ -37,6 +37,7 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,22,14
+BattleBack = field
 #-------------------------------
 [005]
 # Route 29
@@ -45,6 +46,7 @@ ShowArea = true
 Bicycle = true
 Weather = GreenLeaves,100
 MapPosition = 0,21,14
+BattleBack = forest
 #-------------------------------
 [006]
 # ElmLab
@@ -58,6 +60,7 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 MapPosition = 0,18,14
+BattleBack = beach
 #-------------------------------
 [008]
 # PokemonCenter
@@ -69,8 +72,9 @@ Bicycle = false
 # Route 30
 Outdoor = true
 ShowArea = true
-Weather = GreenLeaves,100
 Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = field
 #-------------------------------
 [010]
 # trees
@@ -88,15 +92,17 @@ Bicycle = false
 # Route 30
 Outdoor = true
 ShowArea = true
-Weather = GreenLeaves,100
 Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = field
 #-------------------------------
 [013]
 # Route 31
 Outdoor = true
 ShowArea = true
-Weather = GreenLeaves,100
 Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = forest2
 #-------------------------------
 [014]
 # Player House Floor 1
@@ -114,8 +120,9 @@ Bicycle = false
 # Route 31
 Outdoor = true
 ShowArea = true
-Weather = GreenLeaves,100
 Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = forest2
 #-------------------------------
 [017]
 # pokemartChry
@@ -134,18 +141,21 @@ Bicycle = true
 Outdoor = false
 ShowArea = false
 Bicycle = false
+BattleBack = academy
 #-------------------------------
 [020]
 # Sprout Tower
 Outdoor = false
 ShowArea = false
 Bicycle = false
+BattleBack = academy
 #-------------------------------
 [021]
 # Sprout Tower
 Outdoor = false
 ShowArea = false
 Bicycle = false
+BattleBack = academy
 #-------------------------------
 [023]
 # Testing Map
@@ -158,12 +168,14 @@ Bicycle = false
 Outdoor = true
 ShowArea = true
 Bicycle = true
+BattleBack = forest
 #-------------------------------
 [027]
 # Route37
 Outdoor = true
 ShowArea = true
 Bicycle = true
+BattleBack = academy
 #-------------------------------
 [028]
 # Ecruteak City
@@ -171,6 +183,7 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 Weather = Leaves,100
+BattleBack = oriental
 #-------------------------------
 [029]
 # Bellchime Trail
@@ -178,6 +191,7 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 Weather = Leaves,100
+BattleBack = autumn
 #-------------------------------
 [030]
 # Ecruteak City
@@ -191,6 +205,7 @@ Weather = Leaves,100
 Outdoor = true
 ShowArea = true
 Bicycle = true
+BattleBack = forest
 #-------------------------------
 [034]
 # National Park
@@ -198,18 +213,21 @@ Outdoor = true
 ShowArea = true
 Bicycle = true
 Weather = Leaves,100
+BattleBack = autumn
 #-------------------------------
 [038]
 # Ruins of Alph
 Outdoor = true
 ShowArea = true
 Bicycle = true
+BattleBack = arceusruins
 #-------------------------------
 [039]
 # New Violet City
 Outdoor = true
 ShowArea = true
 Bicycle = true
+BattleBack = oriental
 #-------------------------------
 [147]
 # PokEstate
