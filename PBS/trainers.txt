@@ -176,4 +176,4 @@ Pokemon = SHIELDON,1
 Pokemon = SHIELDON,1
     AbilityIndex = 1 # Battle-Hardened
 Pokemon = GIBLE,18
-    AbilityIndex = 1 # Sand Shroud
+    AbilityIndex = 1 # Earthshaker

@@ -244,7 +244,7 @@ CableClub = true
 #-------------------------------
 [BONSLY]
 Name = Three Stacked Wild
-Gender = wild
+Gender = Wild
 BaseMoney = 100
 #-------------------------------
 [BUGCATCHER]
