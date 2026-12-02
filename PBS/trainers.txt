@@ -61,11 +61,10 @@ Pokemon = STUFFUL,8
     AbilityIndex = 0 # Intimidate
 #-------------------------------
 [ARTIST2,Harold]
-Pokemon = SMEARGLE,8
-    Moves = POUND,SPECTRALTONGUE,GROWL
-    AbilityIndex = 0 # Versatile Artist
 Pokemon = POLTCHAGEIST,8
     AbilityIndex = 0 # Cheek Pouch
+Pokemon = GROWLITHE,8
+    AbilityIndex = 0 # Intimidate
 #-------------------------------
 [LASS3,Carly]
 Pokemon = LEDYBA,8
