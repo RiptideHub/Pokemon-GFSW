@@ -1,7 +1,7 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
 [0]
-Name = 
+Name = Unnamed
 Filename = Map_Makya.png
 Point = 22,14,New Bark Town,Elm Lab,4,1,1,
 Point = 21,14,Route 29,,,,,

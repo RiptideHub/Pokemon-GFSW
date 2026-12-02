@@ -195,10 +195,16 @@ BattleBack = autumn
 #-------------------------------
 [030]
 # Ecruteak City
-Outdoor = true
-ShowArea = true
-Bicycle = true
-Weather = Leaves,100
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[032]
+# VioletGym
+Outdoor = false
+ShowArea = false
+Bicycle = false
+BattleBack = birdbitch
 #-------------------------------
 [033]
 # Route 36
