@@ -34,7 +34,7 @@ Pokemon = SEEDOT,10
     AbilityIndex = 0 # Air Lock
 #-------------------------------
 [AROMALADY,Cherry]
-Pokemon = HOPPIP,4
+Pokemon = HOPPIP,6
     AbilityIndex = 1 # Seed Sowing
 #-------------------------------
 [YOUNGSTER,Jerry]
