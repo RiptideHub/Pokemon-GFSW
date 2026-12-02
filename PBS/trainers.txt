@@ -82,6 +82,42 @@ Pokemon = DUSKULL,10
 Pokemon = TRAPINCH,10
     AbilityIndex = 0 # Sand Shroud
 #-------------------------------
+[SAGE,Nico]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = WOOPER,8
+    AbilityIndex = 0 # Unaware
+#-------------------------------
+[SAGE,Chow]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = SLUGMA,8
+    AbilityIndex = 0 # Sluggish
+#-------------------------------
+[SAGE,Edmond]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = HORSEA,8
+    AbilityIndex = 0 # Serene Grace
+#-------------------------------
+[SAGE,Jin]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = TYROGUE,8
+    AbilityIndex = 0 # Energetic
+#-------------------------------
+[SAGE,Neal]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = SWABLU,8
+    AbilityIndex = 0 # Levitate
+#-------------------------------
+[SAGE,Troy]
+Pokemon = BELLSPROUT,8
+    AbilityIndex = 1 # Flytrap
+Pokemon = APPLIN,8
+    AbilityIndex = 0 # Ripen
+#-------------------------------
 [YOUNGSTER,Palcius]
 Pokemon = EEVEE,10
     AbilityIndex = 1 # Adapted
