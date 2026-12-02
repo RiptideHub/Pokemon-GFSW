@@ -235,6 +235,13 @@ ShowArea = true
 Bicycle = true
 BattleBack = oriental
 #-------------------------------
+[044]
+# Route 32
+Outdoor = true
+ShowArea = true
+Bicycle = true
+BattleBack = forest
+#-------------------------------
 [147]
 # PokEstate
 Outdoor = false

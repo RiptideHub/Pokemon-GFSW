@@ -1677,6 +1677,12 @@ BaseMoney = 48
 IntroBGM = ARTIST
 CableClub = true
 #-------------------------------
+[TEAMROCKET_F]
+Name = Team Rocket
+Gender = Unknown
+BaseMoney = 64
+IntroBGM = Encounter!TeamRocket
+#-------------------------------
 [TEENAGERF]
 Name = Teenager
 Gender = Female

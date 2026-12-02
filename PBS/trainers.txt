@@ -212,3 +212,9 @@ Pokemon = SHIELDON,1
     AbilityIndex = 1 # Battle-Hardened
 Pokemon = GIBLE,18
     AbilityIndex = 1 # Earthshaker
+#-------------------------------
+[TEAMROCKET_F,Grunt]
+Pokemon = ZUBAT,10
+    AbilityIndex = 1 # Rapid Onset
+Pokemon = SPINARAK,10
+    AbilityIndex = 0 # Venom Gorger
