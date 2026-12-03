@@ -204,7 +204,7 @@ Bicycle = false
 Outdoor = false
 ShowArea = false
 Bicycle = false
-BattleBack = birdbitch
+BattleBack = Gym_1
 #-------------------------------
 [033]
 # Route 36
