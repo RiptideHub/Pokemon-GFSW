@@ -81,6 +81,9 @@ FormName = ?
 [UNOWN,27]
 FormName = !
 #-------------------------------
+[UNOWN,28]
+FormName = A
+#-------------------------------
 [CASTFORM,1]
 FormName = Sun
 Type1 = FIRE
