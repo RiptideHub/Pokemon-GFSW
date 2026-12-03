@@ -1,80 +1,80 @@
 ﻿# See the documentation on the wiki to learn how to edit this file.
 #-------------------------------
 # Route 29 (5) - Cherrygrove Town (7)
-5,West,0,7,East,0
+5,W,0,7,E,0
 # Route 30 (12) - Cherrygrove Town (7)
-12,South,0,7,North,0
+12,S,0,7,N,0
 # New Bark Town (4) - Route 29 (5)
-4,West,0,5,East,0
+4,W,0,5,E,0
 # Route 30 (12) - Route 29 (5)
-12,South,50,5,North,0
+12,S,50,5,N,0
 # Route 30 (12) - New Bark Town (4)
-12,South,100,4,North,0
+12,S,100,4,N,0
 # Route 31 (13) - Route 30 (12)
-13,South,4,12,North,0
+13,S,4,12,N,0
 # Violet Town (2) - Route 31 (16)
-2,East,0,16,West,5
+2,E,0,16,W,5
 # Violet City Lakefront (3) - Route 31 (16)
-3,East,45,16,West,0
+3,E,45,16,W,0
 # Route 32 (44) - Route 31 (16)
-44,East,0,16,West,120
+44,E,0,16,W,120
 # Route 31 (13) - Route 31 (16)
-13,West,1,16,East,0
+13,W,1,16,E,0
 # New Violet City (39) - Violet Town (2)
-39,North,0,2,South,0
+39,N,0,2,S,0
 # Route 36 (26) - Violet Town (2)
-26,East,0,2,West,0
+26,E,0,2,W,0
 # Violet City Lakefront (3) - Violet Town (2)
-3,South,0,2,North,0
+3,S,0,2,N,0
 # Route37 (27) - Violet Town (2)
-27,East,50,2,West,0
+27,E,50,2,W,0
 # Ruins of Alph (38) - Violet Town (2)
-38,North,50,2,South,0
+38,N,50,2,S,0
 # Route 36 (26) - New Violet City (39)
-26,East,50,39,West,0
+26,E,50,39,W,0
 # Route37 (27) - New Violet City (39)
-27,East,100,39,West,0
+27,E,100,39,W,0
 # Route 36 (33) - New Violet City (39)
-33,South,100,39,North,0
+33,S,100,39,N,0
 # Ruins of Alph (38) - New Violet City (39)
-38,East,0,39,West,0
+38,E,0,39,W,0
 # Route 32 (44) - New Violet City (39)
-44,North,0,39,South,0
+44,N,0,39,S,0
 # Violet City Lakefront (3) - Route 36 (26)
-3,West,50,26,East,0
+3,W,50,26,E,0
 # Route37 (27) - Route 36 (26)
-27,South,0,26,North,0
+27,S,0,26,N,0
 # Route 36 (33) - Route 36 (26)
-33,East,0,26,West,0
+33,E,0,26,W,0
 # Ruins of Alph (38) - Route 36 (26)
-38,North,0,26,South,0
+38,N,0,26,S,0
 # Route 32 (44) - Route 36 (26)
-44,West,0,26,East,115
+44,W,0,26,E,115
 # Ecruteak City (28) - Violet City Lakefront (3)
-28,South,50,3,North,0
+28,S,50,3,N,0
 # Route37 (27) - Violet City Lakefront (3)
-27,East,0,3,West,0
+27,E,0,3,W,0
 # Sprout Tower (18) - Violet City Lakefront (3)
-18,South,0,3,North,26
+18,S,0,3,N,26
 # Route 36 (33) - Violet City Lakefront (3)
-33,North,100,3,South,0
+33,N,100,3,S,0
 # Ruins of Alph (38) - Violet City Lakefront (3)
-38,East,0,3,West,100
+38,E,0,3,W,100
 # Route37 (27) - Ecruteak City (28)
-27,North,0,28,South,0
+27,N,0,28,S,0
 # Route 36 (33) - Ecruteak City (28)
-33,East,0,28,West,100
+33,E,0,28,W,100
 # Bellchime Trail (29) - Ecruteak City (28)
-29,South,0,28,North,8
+29,S,0,28,N,8
 # Sprout Tower (18) - Route37 (27)
-18,South,0,27,North,76
+18,S,0,27,N,76
 # Route 36 (33) - Route37 (27)
-33,North,50,27,South,0
+33,N,50,27,S,0
 # Route 32 (44) - Route37 (27)
-44,West,0,27,East,165
+44,W,0,27,E,165
 # Ruins of Alph (38) - Route 36 (33)
-38,West,0,33,East,50
+38,W,0,33,E,50
 # National Park (34) - Route 36 (33)
-34,East,28,33,West,0
+34,E,28,33,W,0
 # Route 32 (44) - Ruins of Alph (38)
-44,West,0,38,East,65
+44,W,0,38,E,65

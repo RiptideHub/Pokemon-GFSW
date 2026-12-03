@@ -191,7 +191,6 @@ Weather = Leaves,100
 BattleBack = autumn
 #-------------------------------
 [030]
-# Ecruteak City
 Outdoor = false
 ShowArea = false
 Bicycle = false
