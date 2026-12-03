@@ -69,7 +69,6 @@ ShowArea = false
 Bicycle = false
 #-------------------------------
 [009]
-# Route 30
 Outdoor = true
 ShowArea = true
 Bicycle = true
@@ -77,13 +76,11 @@ Weather = GreenLeaves,100
 BattleBack = field
 #-------------------------------
 [010]
-# trees
 Outdoor = false
 ShowArea = false
 Bicycle = false
 #-------------------------------
 [011]
-# trees
 Outdoor = false
 ShowArea = false
 Bicycle = false
