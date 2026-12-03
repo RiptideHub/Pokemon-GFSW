@@ -128,7 +128,7 @@ ShowArea = false
 Bicycle = false
 #-------------------------------
 [018]
-# Sprout Tower
+# Sprout Tower Exterior
 Outdoor = true
 ShowArea = false
 Bicycle = true
@@ -141,14 +141,12 @@ Bicycle = false
 BattleBack = academy
 #-------------------------------
 [020]
-# Sprout Tower
 Outdoor = false
 ShowArea = false
 Bicycle = false
 BattleBack = academy
 #-------------------------------
 [021]
-# Sprout Tower
 Outdoor = false
 ShowArea = false
 Bicycle = false
