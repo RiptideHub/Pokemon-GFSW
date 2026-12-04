@@ -60,7 +60,7 @@ class IntroEventScene < EventScene
     @pic2.setXY(0, TITLE_START_IMAGE_X, TITLE_START_IMAGE_Y)
     @pic2.setVisible(0, true)
     @pic2.moveOpacity(0, FADE_TICKS, 255)
-	  addLabel(0,220,Graphics.width,"<c3=FFFFFFFF,000000FF><ac><outln2>Version #{Settings::GAME_VERSION}</outln2></ac></c3>")
+	  addLabel(0,340,Graphics.width,"<c3=FFFFFFFF,000000FF><ac><outln2>Version #{Settings::GAME_VERSION}</outln2></ac></c3>")
 
     pictureWait
     onUpdate.set(method(:title_screen_update))    # called every frame
@@ -71,7 +71,7 @@ class IntroEventScene < EventScene
     onUpdate.clear
     onCTrigger.clear
     # Play random cry
-    Pokemon.play_cry(:ARCEUS)
+    Pokemon.play_cry(:HOOH)
     @pic.moveXY(0, 20, 0, 0)   # Adds 20 ticks (1 second) pause
     pictureWait
     # Fade out
