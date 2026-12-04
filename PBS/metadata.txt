@@ -63,7 +63,7 @@ MapPosition = 0,18,14
 BattleBack = beach
 #-------------------------------
 [008]
-# PokemonCenter
+# Cherrygrove Center
 Outdoor = false
 ShowArea = false
 Bicycle = false
@@ -94,7 +94,6 @@ Weather = GreenLeaves,100
 BattleBack = field
 #-------------------------------
 [013]
-# Route 31
 Outdoor = true
 ShowArea = true
 Bicycle = true
@@ -122,7 +121,7 @@ Weather = GreenLeaves,100
 BattleBack = forest2
 #-------------------------------
 [017]
-# pokemartChry
+# Cherrygrove Pokemart
 Outdoor = false
 ShowArea = false
 Bicycle = false

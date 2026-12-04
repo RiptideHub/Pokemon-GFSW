@@ -60,7 +60,7 @@ FloweryGrass2,21,60
     1,PETILIL,2,3
     1,SCATTERBUG,3,4
 #-------------------------------
-[013] # Route 31
+[013]
 Land,21,55,60
     1,BOUNSWEET,3,4
     1,GRUBBIN,3,4
