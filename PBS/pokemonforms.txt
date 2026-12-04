@@ -1026,12 +1026,6 @@ Height = 1.5
 Weight = 33.0
 Pokedex = The DNA from the original Mew has grown exponentially in this form. It has gained enough psychic power to control the minds of even the strongest willed people.
 #-------------------------------
-[MAROMATISSE,1]
-FormName = Harvest
-BaseStats = 120,130,80,70,130,80
-# Total = 610
-Abilities = AUTUMNAL
-#-------------------------------
 [BASCULIN,2]
 FormName = White-Striped
 Kind = Mellow

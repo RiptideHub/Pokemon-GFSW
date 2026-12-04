@@ -3972,12 +3972,6 @@ FrontSprite = 5,24
 ShadowX = 0
 ShadowSize = 1
 #-------------------------------
-[MAROMATISSE]
-BackSprite = 0,7
-FrontSprite = -2,10
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
 [MAROWAK]
 BackSprite = 0,27
 FrontSprite = -9,21
@@ -4011,60 +4005,6 @@ ShadowSize = 2
 [MAWILE]
 BackSprite = 0,25
 FrontSprite = -2,21
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MBEAUTIFLY]
-BackSprite = 0,19
-FrontSprite = 4,8
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MBLAZIKEN]
-BackSprite = 0,7
-FrontSprite = 3,11
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MBOLDORE]
-BackSprite = 0,26
-FrontSprite = 3,31
-ShadowX = 2
-ShadowSize = 3
-#-------------------------------
-[MBUNEARY]
-BackSprite = 0,23
-FrontSprite = 2,20
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
-[MCARNIVINE]
-BackSprite = 0,19
-FrontSprite = 2,5
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MCASCOON]
-BackSprite = 1,33
-FrontSprite = -1,38
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MCOMBUSKEN]
-BackSprite = 0,15
-FrontSprite = 2,21
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MDRAGALGE]
-BackSprite = 0,9
-FrontSprite = 0,12
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MDUSTOX]
-BackSprite = 2,17
-FrontSprite = 0,16
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
@@ -4175,48 +4115,6 @@ BackSprite = 0,10
 FrontSprite = 0,18
 ShadowX = 0
 ShadowSize = 2
-#-------------------------------
-[MFRILLISH]
-BackSprite = 0,12
-FrontSprite = 0,16
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MFURRET]
-BackSprite = 0,6
-FrontSprite = -3,14
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MGIGALITH]
-BackSprite = 0,10
-FrontSprite = -3,20
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MGOLDEEN]
-BackSprite = 0,20
-FrontSprite = 6,22
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MGROVYLE]
-BackSprite = 0,23
-FrontSprite = 0,15
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MHAEROBIC]
-BackSprite = 0,13
-FrontSprite = -4,14
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MHOOTHOOT]
-BackSprite = 0,29
-FrontSprite = 3,29
-ShadowX = 0
-ShadowSize = 1
 #-------------------------------
 [MIENFOO]
 BackSprite = 0,26
@@ -4356,107 +4254,11 @@ FrontSprite = -3,10
 ShadowX = 0
 ShadowSize = 3
 #-------------------------------
-[MJELLICENT]
-BackSprite = 0,8
-FrontSprite = 0,11
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MKABUTO]
-BackSprite = 0,18
-FrontSprite = -7,23
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MKABUTOPS]
-BackSprite = 0,11
-FrontSprite = -12,14
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MLILLIGANT]
-BackSprite = 0,16
-FrontSprite = 0,19
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MLOPUNNY]
-BackSprite = 0,17
-FrontSprite = -3,23
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MMANDIBUZZ]
-BackSprite = 0,2
-FrontSprite = -11,8
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MMANTINE]
-BackSprite = 0,24
-FrontSprite = 0,8
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MMANTYKE]
-BackSprite = 0,24
-FrontSprite = 0,12
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MMARSHTOMP]
-BackSprite = 3,8
-FrontSprite = -3,18
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MMUDKIP]
-BackSprite = 0,21
-FrontSprite = -11,22
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MMUNNA]
-BackSprite = 0,16
-FrontSprite = 0,14
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
-[MMUSHARNA]
-BackSprite = 0,7
-FrontSprite = -6,8
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MNINETALES]
-BackSprite = 0,10
-FrontSprite = -7,12
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MNOCTOWL]
-BackSprite = 0,15
-FrontSprite = 0,11
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
 [MOLTRES]
 BackSprite = 0,17
 FrontSprite = 0,8
 ShadowX = 0
 ShadowSize = 3
-#-------------------------------
-[MOMANYTE]
-BackSprite = 0,31
-FrontSprite = 0,27
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MOMASTAR]
-BackSprite = 0,23
-FrontSprite = 0,19
-ShadowX = 0
-ShadowSize = 2
 #-------------------------------
 [MONFERNO]
 BackSprite = 0,21
@@ -4488,107 +4290,17 @@ FrontSprite = 1,10
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
-[MPETILIL]
-BackSprite = 0,26
-FrontSprite = 0,28
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MPOLTEAGEIST]
-BackSprite = 0,8
-FrontSprite = -5,8
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
 [MRMIME]
 BackSprite = 0,22
 FrontSprite = -2,14
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
-[MROGGENROLA]
-BackSprite = 0,29
-FrontSprite = -1,31
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
 [MRRIME]
 BackSprite = 0,21
 FrontSprite = -2,24
 ShadowX = 0
 ShadowSize = 2
-#-------------------------------
-[MSCEPTILE]
-BackSprite = 0,6
-FrontSprite = -11,8
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MSEAKING]
-BackSprite = 0,15
-FrontSprite = -3,11
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MSENTRET]
-BackSprite = 0,17
-FrontSprite = 1,14
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MSEVIPER]
-BackSprite = 0,19
-FrontSprite = 4,12
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MSILCOON]
-BackSprite = 0,35
-FrontSprite = 0,36
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MSINISTEA]
-BackSprite = 0,15
-FrontSprite = -7,23
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
-[MSKRELP]
-BackSprite = 0,13
-FrontSprite = 0,16
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MSWAMPERT]
-BackSprite = 9,14
-FrontSprite = -5,20
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MTANGELA]
-BackSprite = 0,27
-FrontSprite = 0,25
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MTANGROWTH]
-BackSprite = 0,16
-FrontSprite = 4,4
-ShadowX = 0
-ShadowSize = 3
-#-------------------------------
-[MTORCHIC]
-BackSprite = 0,27
-FrontSprite = 3,29
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
-[MTREECKO]
-BackSprite = 0,22
-FrontSprite = -3,16
-ShadowX = 0
-ShadowSize = 1
 #-------------------------------
 [MUDBRAY]
 BackSprite = 0,20
@@ -4635,30 +4347,6 @@ ShadowSize = 2
 [MUSHARNA]
 BackSprite = 0,19
 FrontSprite = -3,18
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MVULLABY]
-BackSprite = 0,20
-FrontSprite = 1,20
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MVULPIX]
-BackSprite = 0,25
-FrontSprite = 1,22
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[MWURMPLE]
-BackSprite = 0,28
-FrontSprite = -2,20
-ShadowX = 0
-ShadowSize = 1
-#-------------------------------
-[MZANGOOSE]
-BackSprite = 1,7
-FrontSprite = 0,3
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
@@ -5307,12 +4995,6 @@ ShadowSize = 2
 [PORYGON2]
 BackSprite = 0,30
 FrontSprite = 0,28
-ShadowX = 0
-ShadowSize = 2
-#-------------------------------
-[PORYGONMAV]
-BackSprite = 0,19
-FrontSprite = -2,13
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
