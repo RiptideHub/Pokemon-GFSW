@@ -1,0 +1,4 @@
+Name         = Pokegear
+Version      = 1.0.0
+Scripts      = Settings.rb,Pokegear.rb
+Credits      = Beta

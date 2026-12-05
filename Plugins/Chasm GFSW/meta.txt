@@ -1,5 +1,5 @@
 Name         = Chasm GFSW
-Version      = 1.1.8
+Version      = 1.5.0
 Requires     = Chasm Battle
 Requires     = Chasm Game Processing
 Requires     = Chasm Graphics and UI
@@ -7,5 +7,5 @@ Requires     = Chasm MasterDex
 Requires     = Chasm Other
 Requires     = Chasm PokEstate
 Requires     = Chasm Randomizer
-Scripts      = Compatibility Fixes/DebugTerminalKey.rb,Connected Maps Weather Fix/ConnectedMapsWeatherFix.rb,Pause Menu/Settings.rb,Pause Menu/PauseMenu.rb,Dialogue Portraits/Portraits.rb,Dialogue Portraits/Commands.rb,Dialogue Portraits/MessageHooks.rb,Dialogue Portraits/Cleanup.rb,Level Cap 100/LevelCap100.rb,Night Battle Music/NightBattleMusic.rb,Pokemon Refresh/Settings.rb,Pokemon Refresh/Refresh.rb,Pokemon Refresh/RefreshScene.rb,Starter Teams/Settings.rb,Starter Teams/StarterTeams.rb,Tribes Switch/Settings.rb,Tribes Switch/TribesSwitch.rb,Improvement Scripts/Settings.rb,Improvement Scripts/Hooks.rb,Improvement Scripts/GoldText.rb,Improvement Scripts/Exp.rb,Improvement Scripts/StarterPortrait.rb,Improvement Scripts/DarkMode.rb,Improvement Scripts/AreaPage.rb,Improvement Scripts/DayNight.rb,Improvement Scripts/SunRays.rb
+Scripts      = Compatibility Fixes/DebugTerminalKey.rb,Connected Maps Weather Fix/ConnectedMapsWeatherFix.rb,Pause Menu/Settings.rb,Pause Menu/PauseMenu.rb,Pokegear/Settings.rb,Pokegear/Pokegear.rb,Dialogue Portraits/Portraits.rb,Dialogue Portraits/Commands.rb,Dialogue Portraits/MessageHooks.rb,Dialogue Portraits/Cleanup.rb,Level Cap 100/LevelCap100.rb,Night Battle Music/NightBattleMusic.rb,Pokemon Refresh/Settings.rb,Pokemon Refresh/Refresh.rb,Pokemon Refresh/RefreshScene.rb,Starter Teams/Settings.rb,Starter Teams/StarterTeams.rb,Tribes Switch/Settings.rb,Tribes Switch/TribesSwitch.rb,Improvement Scripts/Settings.rb,Improvement Scripts/Hooks.rb,Improvement Scripts/GoldText.rb,Improvement Scripts/Exp.rb,Improvement Scripts/StarterPortrait.rb,Improvement Scripts/DarkMode.rb,Improvement Scripts/AreaPage.rb,Improvement Scripts/DayNight.rb,Improvement Scripts/SunRays.rb,Improvement Scripts/Difficulty.rb,Screen Border/Settings.rb,Screen Border/ScreenBorder.rb
 Credits      = Beta. Dialogue Portraits inspired by Mr. Gela's (animated) Portraits and Name Windows scripts and rainefallPortraits (idea only; no code used). Pokemon Refresh art by the Golden Feathers art team. Pause Menu design by the Golden Feathers design lead.

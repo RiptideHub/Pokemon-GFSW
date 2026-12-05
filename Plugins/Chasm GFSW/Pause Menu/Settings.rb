@@ -2,18 +2,18 @@
 # Pause Menu - settings
 #
 # A green menu panel on the right in the spirit of the DS games: a title bar,
-# then six tiles in two columns (Party, Bag, Documents, Info, Options, Save),
+# then six tiles in two columns (Party, Bag, Documents, Pokégear, Options, Save),
 # each a two-tone box with an icon and its label under it. The player's art
 # slides in on the left over the blurred map, and a green banner at the top
 # shows the player's name and money. Documents opens a list with MasterDex,
-# MoveDex, Battle Guide, Tribes and DexNav. Info opens a list with the trainer
-# card, level cap, What Next?, quest log and, in debug mode, Debug.
+# MoveDex, Battle Guide, Level Cap, Tribes and DexNav. Pokégear opens the
+# Pokégear. Options opens the options (in debug mode: a list with Debug).
 #
 # All positions are in game pixels (the screen is 512 x 384).
 #
 # Art: put any of these files in Graphics/Pictures/PauseMenu/ and they're used
 # instead of the shapes drawn in code:
-#   icon_party.png, icon_bag.png, icon_documents.png, icon_info.png,
+#   icon_party.png, icon_bag.png, icon_documents.png, icon_pokegear.png,
 #   icon_options.png, icon_save.png   The tile icons (centred in the box)
 #   tile.png, tile_selected.png,
 #   tile_disabled.png                 One tile box (labels are drawn under it)
@@ -86,7 +86,7 @@ module PauseMenu
         :POKEMON   => "icon_party",
         :BAG       => "icon_bag",
         :DOCUMENTS => "icon_documents",
-        :INFO      => "icon_info",
+        :POKEGEAR  => "icon_pokegear",
         :OPTIONS   => "icon_options",
         :SAVE      => "icon_save",
     }

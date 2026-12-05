@@ -77,7 +77,7 @@ end
 # The menu
 #===============================================================================
 class PauseMenu_Scene < TilingCardsPauseMenu_Scene
-    BUTTON_IDS = [:POKEMON, :BAG, :DOCUMENTS, :INFO, :OPTIONS, :SAVE]
+    BUTTON_IDS = [:POKEMON, :BAG, :DOCUMENTS, :POKEGEAR, :OPTIONS, :SAVE]
 
     def initializeMenuButtons
         super
@@ -86,7 +86,7 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
             :POKEMON => _INTL("Party"),
             :BAG     => _INTL("Bag"),
             :DOCUMENTS => _INTL("Documents"),
-            :INFO    => _INTL("Info"),
+            :POKEGEAR => _INTL("Pokégear"),
             :OPTIONS => _INTL("Options"),
             :SAVE    => _INTL("Save"),
         }
@@ -94,8 +94,10 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         BUTTON_IDS.each do |id|
             if id == :DOCUMENTS
                 @cardButtons[id] = { :press_proc => proc { |scene| scene.pbDocuments } }
-            elsif id == :INFO
-                @cardButtons[id] = { :press_proc => proc { |scene| scene.pbInfoMenu } }
+            elsif id == :POKEGEAR
+                @cardButtons[id] = { :press_proc => proc { |scene| scene.pbPokegear } }
+            elsif id == :OPTIONS
+                @cardButtons[id] = { :press_proc => proc { |scene| scene.pbOptionsMenu } }
             else
                 @cardButtons[id] = @chasmButtons[id].dup
             end
@@ -444,6 +446,9 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         }])
         list2.push([_INTL("MoveDex"), proc { openMoveDex }])
         list2.push([_INTL("Battle Guide"), proc { showBattleGuide }])
+        if LEVEL_CAPS_USED && getLevelCap > 0 && $Trainer.party_count > 0
+            list2.push([_INTL("Level Cap"), proc { showLevelCapInfo }])
+        end
         if PauseMenu.tribes_enabled? && @chasmButtons[:TRIBAL_BONUS]
             list2.push([_INTL("Tribes"), proc { @chasmButtons[:TRIBAL_BONUS][:press_proc].call(self) }])
         end
@@ -455,15 +460,26 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
     end
 
     #---------------------------------------------------------------------------
-    # Info list
+    # Pokégear, and Options (with Debug in debug mode)
     #---------------------------------------------------------------------------
-    def pbInfoMenu
+    def pbPokegear
         pbPlayDecisionSE
-        entries = infoEntries
+        PokegearMenu.open
+        drawButtons
+        return false
+    end
+
+    def pbOptionsMenu
+        options = @chasmButtons[:OPTIONS]
+        debug = @chasmButtons[:DEBUG]
+        return options[:press_proc].call(self) unless $DEBUG && debug
+        pbPlayDecisionSE
+        entries = [[_INTL("Options"), proc { options[:press_proc].call(self) }],
+                   [_INTL("Debug"), proc { debug[:press_proc].call(self) }],
+                   [_INTL("Cancel"), nil]]
         window = Window_CommandPokemon.new(entries.map { |e| e[0] })
         window.viewport = @viewport
         window.z = 10
-        window.index = (@infoIndex || 0).clamp(0, entries.length - 1)
         window.x = [PauseMenu.panel_left - window.width - 4, 0].max
         window.y = PauseMenu::PANEL[1]
         closeMenu = false
@@ -475,7 +491,6 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
                 pbPlayCloseMenuSE
                 break
             elsif Input.trigger?(Input::USE)
-                @infoIndex = window.index
                 action = entries[window.index][1]
                 if action.nil?
                     pbPlayCloseMenuSE
@@ -487,9 +502,6 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
                     closeMenu = true
                     break
                 end
-                entries = infoEntries
-                window.commands = entries.map { |e| e[0] }
-                window.index = window.index.clamp(0, entries.length - 1)
                 window.visible = true
             end
         end
@@ -497,39 +509,6 @@ class PauseMenu_Scene < TilingCardsPauseMenu_Scene
         return closeMenu
     end
 
-    def infoEntries
-        list = []
-        list.push([_INTL("{1}'s Card", $Trainer.name), proc {
-            pbPlayDecisionSE
-            pbFadeOutIn {
-                screen = PokemonTrainerCardScreen.new(PokemonTrainerCard_Scene.new)
-                screen.pbStartScreen
-                drawButtons
-            }
-        }])
-        if LEVEL_CAPS_USED && getLevelCap > 0 && $Trainer.party_count > 0
-            list.push([_INTL("Level Cap"), proc { showLevelCapInfo }])
-        end
-        if defined?($main_quest_tracker) && $main_quest_tracker
-            list.push([_INTL("What Next?"), proc {
-                pbMessage("\\l[7]<b>" + $main_quest_tracker.getCurrentStageName() + "</b>\n" + $main_quest_tracker.getCurrentStageHelp())
-            }])
-        end
-        list.push([_INTL("Quest Log"), proc {
-            pbPlayDecisionSE
-            pbFadeOutIn {
-                screen = QuestList_Screen.new(QuestList_Scene.new)
-                screen.pbStartScreen
-                drawButtons
-            }
-        }])
-        if $DEBUG && @chasmButtons[:DEBUG]
-            list.push([_INTL("Debug"), proc { @chasmButtons[:DEBUG][:press_proc].call(self) }])
-        end
-        list.push([_INTL("Cancel"), nil])
-        return list
-    end
-	
     def showLevelCapInfo
         cap = getLevelCap
         msgwindow = pbCreateMessageWindow

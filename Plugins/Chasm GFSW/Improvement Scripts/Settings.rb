@@ -15,6 +15,8 @@
 #    top-left in the morning to the top-right at sunset), orange at dawn and
 #    dusk and gone at night. Options > Advanced Graphics Options > "Sun Rays".
 #    The beams are a picture: Graphics/Pictures/SunRays.png
+#  * Options > Battle Options > "Easier Trainer AI" and "Foe Style
+#    Points" (None = trainers' Pokémon have 0 Style Points).
 #  * Starter portrait: starterPortrait(:SPECIES) / hideStarterPortrait in an
 #    event's Script command shows a small box with the Pokémon's icon.
 # The gold bag pocket icons are pictures: Graphics/Pictures/Bag/icon_pocket*.png
@@ -71,6 +73,21 @@ module ImprovementScripts
     SUN_RAYS_PATH    = [6, 19]
     SUN_RAYS_NOON_GAP = 1.5
     SUN_RAYS_WEATHER = { :None => 2.0, :Overcast => 2.0, :Sun => 2.4, :Windy => 1.5, :StrongWinds => 1.0, :Dusty => 0.8 , :GreenLeaves => 1.8, :Rain => 0.5}
+
+    EASIER_AI_OPTION            = true
+    EASIER_AI_DEFAULT           = 1
+    TRAINER_STYLE_POINTS_OPTION = true
+    TRAINER_STYLE_POINTS_DEFAULT = 0
+
+    #---------------------------------------------------------------------------
+    # Easier Trainer AI: level => how much the AI is held back (Chasm's own
+    # table goes 15 at level 5 down to 0 from level 35). Levels above the last
+    # line use the last line.
+    #---------------------------------------------------------------------------
+    EASIER_AI_PENALTIES = {
+        5 => 30, 10 => 30, 15 => 30, 20 => 28, 25 => 26, 30 => 24, 35 => 22,
+        40 => 20, 45 => 18, 50 => 16, 55 => 14, 60 => 14, 65 => 14, 70 => 14,
+    }
 
     EXP_SHARE_OPTION  = true
     EXP_SHARE_DEFAULT = 1
