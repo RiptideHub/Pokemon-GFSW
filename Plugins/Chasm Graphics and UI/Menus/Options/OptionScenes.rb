@@ -317,27 +317,27 @@ class PokemonOption_Scene_UserInterface < PokemonOption_Scene_Base
                     @sprites["title"].setSkin(MessageConfig.pbGetSystemFrame)
                 }
 			),
-			NumberOption.new(
-                _INTL("Speech Frame"),
-                _INTL("Which frame surrounds message boxes."),
-                1, Settings::SPEECH_WINDOWSKINS.length,
-				proc { $Options.textskin },
-				proc { |value|
-					$Options.textskin = value
-					@sprites["textbox"].setSkin(MessageConfig.pbGetSpeechFrame)
-				}
-			),
-			NumberOption.new(
-                _INTL("Menu Frame"),
-                _INTL("Which frame surrounds other user interface menus."),
-                1, Settings::MENU_WINDOWSKINS.length,
-				proc { $Options.frame },
-				proc { |value|
-					$Options.frame = value
-                    @sprites["option"].setSkin(MessageConfig.pbGetSystemFrame)
-                    @sprites["title"].setSkin(MessageConfig.pbGetSystemFrame)
-				}
-			),
+#			NumberOption.new(
+#                _INTL("Speech Frame"),
+#                _INTL("Which frame surrounds message boxes."),
+#                1, Settings::SPEECH_WINDOWSKINS.length,
+#				proc { $Options.textskin },
+#				proc { |value|
+#					$Options.textskin = value
+#					@sprites["textbox"].setSkin(MessageConfig.pbGetSpeechFrame)
+#				}
+#			),
+#			NumberOption.new(
+#                _INTL("Menu Frame"),
+#                _INTL("Which frame surrounds other user interface menus."),
+#                1, Settings::MENU_WINDOWSKINS.length,
+#				proc { $Options.frame },
+#				proc { |value|
+#					$Options.frame = value
+#                    @sprites["option"].setSkin(MessageConfig.pbGetSystemFrame)
+#                    @sprites["title"].setSkin(MessageConfig.pbGetSystemFrame)
+#				}
+#			),
 			EnumOption.new(
                 _INTL("Text Entry"),
                 _INTL("Which method you want to use to enter text."),
