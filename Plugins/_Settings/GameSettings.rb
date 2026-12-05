@@ -1,7 +1,7 @@
 module Settings
     # The version of your game. It has to adhere to the MAJOR.MINOR.PATCH format.
-    GAME_VERSION = "0.0.0"
-    DEV_VERSION  = true
+    GAME_VERSION = "0.0.1"
+    DEV_VERSION  = false
 
     # Whether or not to display if the game is up to date with the server version
     # On the main menu
