@@ -1,0 +1,3 @@
+@{
+    GameTitle        = 'Pokemon Golden Feathers'
+}

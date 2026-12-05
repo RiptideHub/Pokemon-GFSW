@@ -22,7 +22,6 @@ Game.ini
 Game.exe
 extendtext.txt
 extendtext.exe
-Essentials Docs Wiki.URL
 animmaker.exe
 animmaker.txt
 cable_club_v19.py
