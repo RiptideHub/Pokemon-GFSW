@@ -1,3 +1,0 @@
-@{
-    GameTitle        = 'Pokemon Golden Feathers'
-}

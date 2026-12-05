@@ -22,8 +22,8 @@
     Release version in X.Y.Z form, e.g. 3.2.4.
 
 .PARAMETER GameTitle
-    Display name used in zip filenames. Defaults to GameTitle in
-    release.config.psd1, or release.defaults.psd1 without one.
+    Display name used in zip filenames. Downstream games should change the
+    default below to their own name.
 
 .EXAMPLE
     ./Zip-Release.ps1 -Version 3.2.4
@@ -37,7 +37,7 @@ param(
     [ValidatePattern('^\d+\.\d+\.\d+$')]
     [string]$Version,
 
-    [string]$GameTitle,
+    [string]$GameTitle = "Pokemon Tectonic",
 
     [switch]$Dev,
 
@@ -57,10 +57,6 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 $BuildFilesDir = $PSScriptRoot
 $RepoRoot = Split-Path -Parent $BuildFilesDir
 $OutputDir = Join-Path $BuildFilesDir "Releases"
-
-. (Join-Path $BuildFilesDir "ReleaseConfig.ps1")
-$config = Get-ReleaseConfig $BuildFilesDir
-if (-not $GameTitle) { $GameTitle = $config.GameTitle }
 
 $versionParts = $Version.Split('.')
 $major = [int]$versionParts[0]
