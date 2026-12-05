@@ -144,23 +144,25 @@ Pokemon = HOOTHOOT,10
 [LEADER_Falkner,Falkner,1]
 ExtendsVersion = 0
 Pokemon = PIDGEY,10
-    Moves = GUST,SANDTOSS,SMIRK
+    Moves = GUST,SANDTOSS,SMIRK,POWDERSNOW
+    AbilityIndex = 1 # Brisk
     Item = SITRUSBERRY
 Pokemon = TAILLOW,10
-    Moves = PECK
-    Item = SITRUSBERRY
+    Moves = WINGCRASH,PURSUIT,CURRENTCRASH,ASTONISH
+    Item = FROSTORB
 Pokemon = HOOTHOOT,10
-    Moves = DRAFT
+    Moves = DRAFT,SCRUTINIZE,REFLECT,GLARE
+    AbilityIndex = 1 # Fascinate
 Pokemon = PIDOVE,10
-    Moves = PECK
-    AbilityIndex = 0 # Deterrent
-    Item = SHELLBELL
-Pokemon = MURKROW,10
-    Moves = GUST
-    AbilityIndex = 0 # Let 'Em Have It
+    Moves = PECK,SCRATCH,BITE,QUICKATTACK
+    AbilityIndex = 1 # Super Luck
 Pokemon = STARLY,10
-    Moves = WINGCRASH
-    AbilityIndex = 0 # Intimidate
+    Moves = WINGCRASH,SCUFFLE,KINDLE,PILFER
+    AbilityIndex = 1 # Reckless
+Pokemon = MURKROW,10
+    Moves = GUST,HARSHVIBES,ESSENCEARROW,DIFFUSEPULSE
+    AbilityIndex = 0 # Let 'Em Have It
+    Item = SHELLBELL
 #-------------------------------
 [CHAMPION_B,Blue]
 Pokemon = EXEGGUTOR,55
