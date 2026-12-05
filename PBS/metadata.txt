@@ -69,18 +69,13 @@ ShowArea = false
 Bicycle = false
 #-------------------------------
 [009]
-Outdoor = true
-ShowArea = true
-Bicycle = true
-Weather = GreenLeaves,100
-BattleBack = field
-#-------------------------------
-[010]
+# Ecruteak Center
 Outdoor = false
 ShowArea = false
 Bicycle = false
 #-------------------------------
-[011]
+[010]
+# Ecruteak Pokemart
 Outdoor = false
 ShowArea = false
 Bicycle = false
@@ -93,21 +88,8 @@ Bicycle = true
 Weather = GreenLeaves,100
 BattleBack = field
 #-------------------------------
-[013]
-Outdoor = true
-ShowArea = true
-Bicycle = true
-Weather = GreenLeaves,100
-BattleBack = forest2
-#-------------------------------
-[014]
-# Player House Floor 1
-Outdoor = false
-ShowArea = false
-Bicycle = false
-#-------------------------------
 [015]
-# Player House Floor 2
+# Player House
 Outdoor = false
 ShowArea = false
 Bicycle = false
