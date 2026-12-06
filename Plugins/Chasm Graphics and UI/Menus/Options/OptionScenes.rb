@@ -463,6 +463,13 @@ class PokemonOption_Scene_Battle < PokemonOption_Scene_Base
 					$Options.avatar_mechanics_messages = value
 				}
 			),
+            EnumOption.new(
+                _INTL("Hard Mode"),
+                _INTL("Hard Mode."),
+                [_INTL("On"), _INTL("Off")],
+                proc { $PokemonGlobal.tarot_amulet_active ? 0 : 1 },
+                proc { |value| $PokemonGlobal.tarot_amulet_active = (value == 0) }
+			),
 		])
 	end
 end
