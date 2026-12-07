@@ -1,10 +1,6 @@
 PERFECTED_REGULAR_TRAINERS_DROP_ITEMS = true
 
 def perfectTrainer(maxTrainerLevel=15,giveDrop=PERFECTED_REGULAR_TRAINERS_DROP_ITEMS,extraDrop: nil)
-	blackFadeOutIn() {
-		setMySwitch('D',true)
-		setFollowerGone
-	}
 	if giveDrop
 		pbTrainerDropsItem(maxTrainerLevel)
 
@@ -87,15 +83,15 @@ def pbTrainerDropsItem(maxTrainerLevel = 15,multiplier=1,plural=false)
 	end
 	if total == 1
 		if plural
-			pbMessage(_INTL("One of the fleeing trainers dropped a candy!"))
+			pbMessage(_INTL("One of the trainers dropped a candy!"))
 		else
-			pbMessage(_INTL("The fleeing trainer dropped a candy!"))
+			pbMessage(_INTL("The trainer dropped a candy!"))
 		end
 	else
 		if plural
-			pbMessage(_INTL("The fleeing trainers dropped some candies!"))
+			pbMessage(_INTL("The trainers dropped some candies!"))
 		else
-			pbMessage(_INTL("The fleeing trainer dropped some candies!"))
+			pbMessage(_INTL("The trainer dropped some candies!"))
 		end
 	end
 

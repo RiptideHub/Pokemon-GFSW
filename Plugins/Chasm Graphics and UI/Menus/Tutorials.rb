@@ -54,8 +54,9 @@ def playCustomSpeedTutorial
     $PokemonGlobal.customSpeedTutorialized = true
     tutorialMessages = 
     [
-        _INTL("Tectonic introduced many options that let you customize the game speed, especially in battles."),
-        _INTL("Make sure to go over all the options to determine what you want to enable.")
+        _INTL("This engine introduced many options that let you customize the game speed, especially in battles."),
+        _INTL("Make sure to go over all the options to determine what you want to enable."),
+        _INTL("Tab can also be used to speed up the game further.")
     ]
     playTutorial(tutorialMessages)
 end
@@ -123,8 +124,8 @@ def playAdaptiveMovesTutorial
 end
 
 def playPokecenterNPCsTutorial
-    playTutorialMessage(_INTL("Every PokéCenter and every Ranger Station will contain the 4 Team Customization NPCs."))
-    playTutorialMessage(_INTL("Speak to them to learn how they can upgrade your team!"))
+    playTutorialMessage(_INTL("Every PokéCenter will contain the Customization Computer."))
+    playTutorialMessage(_INTL("Interact with it to learn how it can upgrade your team!"))
 end
 
 def playDonationBoxesTutorial
