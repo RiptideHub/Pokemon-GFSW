@@ -3236,18 +3236,6 @@ Animation = CALMMIND
 #-------------------------------
 #		GHOST MOVES
 #-------------------------------
-[ARCOFHOPE]
-Name = Arc of Hope
-Type = GHOST
-Category = Status
-Accuracy = 100
-TotalPP = 8
-Target = User
-FunctionCode = HealUserPositionInTwoTurns
-Flags = CanSnatch
-Description = Two turns after this move is used, the target's HP is restored by three quarters the user's max HP.
-Animation = WISH
-#-------------------------------
 [ASTRALSHIFT]
 Name = Astral Shift
 Type = GHOST
@@ -9101,6 +9089,18 @@ FunctionCode = UseChoiceOf3RandomNonSignatureStatusMoves
 Flags = CanSnatch
 Description = The user ponders ancient wisdom, selecting three random status moves. You choose which one it uses.
 Animation = METRONOME
+#-------------------------------
+[TEMPORALSPLIT]
+Name = Temporal Split
+Type = QMARKS
+Category = Status
+Accuracy = 100
+TotalPP = 8
+Target = User
+FunctionCode = HealUserPositionInTwoTurns
+Flags = CanSnatch,ForceSignature
+Description = Two turns after this move is used, the target's HP is restored by three quarters the user's max HP.
+Animation = WISH
 #-------------------------------
 #		MUTANT MOVES
 #-------------------------------

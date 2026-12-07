@@ -4800,6 +4800,12 @@ FrontSprite = 0,26
 ShadowX = 0
 ShadowSize = 2
 #-------------------------------
+[PICHU,1]
+BackSprite = 0,29
+FrontSprite = 0,26
+ShadowX = 0
+ShadowSize = 1
+#-------------------------------
 [PIDGEOT]
 BackSprite = 0,16
 FrontSprite = 2,2

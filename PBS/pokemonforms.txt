@@ -1085,3 +1085,14 @@ Pokedex = Though these Squawkabilly are the fewest in number, they have no troub
 #-------------------------------
 [BONSLY,1]
 FormName = Three Stacked
+#-------------------------------
+[PICHU,1]
+FormName = Spiky Eared
+BaseStats = 20,60,30,65,60,40
+# Total = 275
+Abilities = ACCUMULATION
+Moves = 1,PRANK,1,THUNDERSHOCK,4,NUZZLE,8,RAINSTORM,12,AGILITY,16,ELECTROBALL,20,CHARGE,24,RAPIDHERTZ,28,FLAIL,32,THUNDERBOLT,36,LIGHTNINGSLAM,40,TEMPORALSPLIT,44,THUNDER,48,LIGHTNINGDANCE,52,HELPINGHAND,56,ENCORE,60,DIELECTRICBREAKDOWN
+Kind = Lost in time
+Pokedex = A strange Pichu that has traveled through time. Having time traveled for so long, it cannot evolve.
+Flags = Legendary
+Evolutions = PIKACHU,None,
