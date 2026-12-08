@@ -70,12 +70,20 @@ Bicycle = false
 #-------------------------------
 [009]
 # Ecruteak Center
+Outdoor = true
+ShowArea = true
+Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = field
+#-------------------------------
+[010]
+# Ecruteak Pokemart
 Outdoor = false
 ShowArea = false
 Bicycle = false
 #-------------------------------
-[010]
-# Ecruteak Pokemart
+[011]
+# Dark Cave
 Outdoor = false
 ShowArea = false
 Bicycle = false
@@ -87,6 +95,18 @@ ShowArea = true
 Bicycle = true
 Weather = GreenLeaves,100
 BattleBack = field
+#-------------------------------
+[013]
+Outdoor = true
+ShowArea = true
+Bicycle = true
+Weather = GreenLeaves,100
+BattleBack = forest2
+#-------------------------------
+[014]
+Outdoor = false
+ShowArea = false
+Bicycle = false
 #-------------------------------
 [015]
 # Player House
@@ -133,8 +153,26 @@ ShowArea = false
 Bicycle = false
 BattleBack = academy
 #-------------------------------
+[022]
+# Violet Pokemart
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
 [023]
 # Testing Map
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[024]
+# Violet Center
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[025]
+# Violet Cafe
 Outdoor = false
 ShowArea = false
 Bicycle = false
@@ -174,6 +212,12 @@ Outdoor = false
 ShowArea = false
 Bicycle = false
 #-------------------------------
+[031]
+# VioletGym
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
 [032]
 # VioletGym
 Outdoor = false
@@ -196,6 +240,24 @@ Bicycle = true
 Weather = Leaves,100
 BattleBack = autumn
 #-------------------------------
+[035]
+# Sealed Chamber
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[036]
+# Sealed Chamber
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[037]
+# Mr Pokemon's House
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
 [038]
 # Ruins of Alph
 Outdoor = true
@@ -210,12 +272,42 @@ ShowArea = true
 Bicycle = true
 BattleBack = oriental
 #-------------------------------
+[040]
+# New Violet Pokemart
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[041]
+# New Violet Center
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[042]
+# Cherrygrove Station
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
+[043]
+# New Violet Station
+Outdoor = false
+ShowArea = false
+Bicycle = false
+#-------------------------------
 [044]
 # Route 32
 Outdoor = true
 ShowArea = true
 Bicycle = true
 BattleBack = forest
+#-------------------------------
+[045]
+# Ruins of Alph
+Outdoor = false
+ShowArea = false
+Bicycle = false
 #-------------------------------
 [147]
 # PokEstate
