@@ -97,11 +97,10 @@ Weather = GreenLeaves,100
 BattleBack = field
 #-------------------------------
 [013]
-Outdoor = true
-ShowArea = true
-Bicycle = true
-Weather = GreenLeaves,100
-BattleBack = forest2
+# New Bark Interiors
+Outdoor = false
+ShowArea = false
+Bicycle = false
 #-------------------------------
 [014]
 Outdoor = false
