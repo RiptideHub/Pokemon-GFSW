@@ -88,6 +88,25 @@ NSora-96<s>Minorthreat0987
 DarkDragonn<s>rafa-cac
 Newtiteuf<s>moca
 Jaggedthorn<s>Raindropsonwhiskers
+AnonAlpaca<s>Sir Malo
+JohtoBlaziken<s>Earthscape/Orbitender
+La Pampa<s>light-pa
+zerudez<s>Rayquaza Dot
+Chaotic CherryCake<s>DeepBluePacidicWaves
+AebibDysjy<s>Doof/Sparta
+Heavy-Metal-Lover<s>Dewitty
+XDinky<s>Erma96
+Hydrargirium<s>Poison-Master
+TheDeadHeroAlistiar<s>Shutwig
+Asdsimone<s>XxDevil
+Steinnaples<s>sylver1984
+NikNak93<s>TeaAddiction
+Gigatom<s>Spacemotion
+PokemonDiamond<s>Kizemaru-Kurunosuke
+EpicDay<s>Thurpok
+UlitmoSpriter<s>BoOmxBiG
+CrimsonTakai<s>ThatsSoWitty
+CNC
 
 Charsets
 DiegoWT<s>PurpleZaffre
@@ -178,6 +197,7 @@ Compilation of Resources
 Golisopod User<s>UberDunsparce
 Porting to v19
 Golisopod User<s>Maruno
+Kaitoooo<s>
 
 Generation 9 Pack
 Script Gen 9 and Adapting PLA for v20:
