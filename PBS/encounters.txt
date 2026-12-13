@@ -15,43 +15,51 @@ Puddle,20,15,15
 #-------------------------------
 [007] # Cherrygrove Town
 Puddle,20,15,15
-    1,CLAMPERL,2,4
-    1,KRABBY,3,4
-    1,POLIWAG,2,3
-    1,REMORAID,3,4
+    1,CLAMPERL,3,5
+    1,KRABBY,3,5
+    1,POLIWAG,3,5
+    1,REMORAID,3,5
+#-------------------------------
+[011] # Dark Cave
+DarkCave,20,15,15
+    20,DUNSPARCE,4,6
+    20,GEODUDE,4,6
+    20,ZUBAT,4,6
+    20,WYNAUT,4,6
+    20,TEDDIURSA,4,6
 #-------------------------------
 [012] # Route 30
 Land,21,55,60
-    1,BUNEARY,2,5
-    1,MAGBY,3,4
-    1,PATRAT,3,4
-    1,SHINX,3,4
-    1,WEEDLE,3,4
+    1,BUNEARY,4,6
+    1,MAGBY,4,6
+    1,PATRAT,4,6
+    1,SHINX,4,6
+    1,WEEDLE,4,6
 FloweryGrass,21,60
-    5,FLABEBE,2,3
-    5,FLABEBE_1,2,3
-    5,FLABEBE_2,2,3
-    5,FLABEBE_3,2,3
-    5,FLABEBE_4,2,3
+    5,FLABEBE,4,6
+    5,FLABEBE_1,4,6
+    5,FLABEBE_2,4,6
+    5,FLABEBE_3,4,6
+    5,FLABEBE_4,4,6
 FloweryGrass2,21,60
-    1,APPLIN,3,4
-    1,CATERPIE,2,3
-    1,COMBEE,3,4
-    1,PETILIL,2,3
-    1,SCATTERBUG,3,4
+    1,APPLIN,4,6
+    1,CATERPIE,4,6
+    1,COMBEE,4,6
+    1,PETILIL,4,6
+    1,SCATTERBUG,4,6
 #-------------------------------
 [016] # Route 31
 Land,21,55,60
-    1,BOUNSWEET,3,4
-    1,GRUBBIN,3,4
-    1,PHANTUMP,2,5
-    1,SEWADDLE,3,4
-    1,SPINARAK,2,3
+    1,BOUNSWEET,5,7
+    1,GRUBBIN,5,7
+    1,PHANTUMP,5,7
+    1,SEWADDLE,5,7
+    1,SPINARAK,5,7
 #-------------------------------
 [026] # Route 36
 Land,21,55,60
-    1,BOUNSWEET,3,4
-    1,GRUBBIN,3,4
-    1,PHANTUMP,2,5
-    1,SEWADDLE,3,4
-    1,SPINARAK,2,3
+    1,BOUNSWEET,5,7
+    1,GRUBBIN,5,7
+    1,PHANTUMP,5,7
+    1,SEWADDLE,5,7
+    1,SPINARAK,5,7
