@@ -17,6 +17,8 @@
 #    The beams are a picture: Graphics/Pictures/SunRays.png
 #  * Options > Battle Options > "Easier Trainer AI" and "Foe Style
 #    Points" (None = trainers' Pokémon have 0 Style Points).
+#  * Shadows under the player, NPCs and followers (Graphics/Pictures/Shadow.png).
+#    Options > Advanced Graphics Options > "Shadows".
 #  * Starter portrait: starterPortrait(:SPECIES) / hideStarterPortrait in an
 #    event's Script command shows a small box with the Pokémon's icon.
 # The gold bag pocket icons are pictures: Graphics/Pictures/Bag/icon_pocket*.png
@@ -72,7 +74,7 @@ module ImprovementScripts
     }
     SUN_RAYS_PATH    = [6, 19]
     SUN_RAYS_NOON_GAP = 1.5
-    SUN_RAYS_WEATHER = { :None => 2.0, :Overcast => 2.0, :Sun => 2.4, :Windy => 1.5, :StrongWinds => 1.0, :Dusty => 0.8 , :GreenLeaves => 1.8, :Rain => 0.5}
+    SUN_RAYS_WEATHER = { :None => 1.4, :Overcast => 1.4, :Sun => 1.7, :Windy => 1.3, :StrongWinds => 1.3, :Dusty => 0.6 , :GreenLeaves => 1.2, :Rain => 0.6}
 
     EASIER_AI_OPTION            = true
     EASIER_AI_DEFAULT           = 1
@@ -88,6 +90,12 @@ module ImprovementScripts
         5 => 30, 10 => 30, 15 => 30, 20 => 28, 25 => 26, 30 => 24, 35 => 22,
         40 => 20, 45 => 18, 50 => 16, 55 => 14, 60 => 14, 65 => 14, 70 => 14,
     }
+
+    SHADOWS         = true
+    SHADOWS_DEFAULT = 0
+    SHADOW_OPACITY  = 255
+    SHADOW_EXCLUDE_EVENT_NAME = "noshadow"
+    SHADOW_EXCLUDE_GRAPHICS   = ["door"]
 
     EXP_SHARE_OPTION  = true
     EXP_SHARE_DEFAULT = 1

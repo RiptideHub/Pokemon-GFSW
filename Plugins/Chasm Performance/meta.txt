@@ -1,0 +1,13 @@
+Name         = Chasm Performance
+Version      = 1.0.0
+Requires     = Chasm Game Data
+Requires     = Chasm Game Processing
+Requires     = Chasm Graphics and UI
+Requires     = Chasm Battle
+Requires     = Chasm Other
+Scripts      = BattleLeakFixes.rb
+Scripts      = MapTransferImageReuse.rb
+Scripts      = TileEventStutterFix.rb
+Scripts      = GameDataFastLookup.rb
+Scripts      = FastSpriteShading.rb
+credits      = Beta
