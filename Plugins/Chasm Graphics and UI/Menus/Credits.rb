@@ -111,7 +111,7 @@ CNC
 Charsets
 DiegoWT<s>PurpleZaffre
 Taiga<s>pocketmonster98
-DarkusShadow
+DarkusShadow<s>ArkewEditor
 
 Trainer Sprites
 Mr. Gela<s>theo
