@@ -110,7 +110,8 @@ CNC
 
 Charsets
 DiegoWT<s>PurpleZaffre
-Taiga
+Taiga<s>pocketmonster98
+DarkusShadow
 
 Trainer Sprites
 Mr. Gela<s>theo
