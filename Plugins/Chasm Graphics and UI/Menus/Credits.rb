@@ -112,7 +112,7 @@ Charsets
 DiegoWT<s>PurpleZaffre
 Taiga<s>pocketmonster98
 DarkusShadow<s>ArkewEditor
-KleinStudio
+KleinStudio<s>Justin8964
 
 Trainer Sprites
 Mr. Gela<s>theo
